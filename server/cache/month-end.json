@@ -1,0 +1,572 @@
+{
+  "batch": "month-end",
+  "auditedAt": "2026-12-14T15:24:29.378Z",
+  "documents": [
+    {
+      "type": "invoice",
+      "id": "INV-1038",
+      "vendor": "Zenith Office Supplies",
+      "date": "2026-11-16",
+      "source": {
+        "doc": "INV-1038.txt",
+        "text": "Invoice no: INV-1038\nVendor: Zenith Office Supplies\nDate: 2026-11-16\nReference: DEMO-1038\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nDesk organiser         10     900.00     9000.00   18%  goods\nBinder clips           20     150.00     3000.00   18%  goods\n\nSubtotal: 12000.00\nTax: 2160.00\nTotal: 14160.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 12,
+        "taxTotal": 13,
+        "total": 14
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 1200000,
+      "taxTotal": 216000,
+      "total": 1416000,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "Desk organiser",
+          "qty": 10,
+          "unitPrice": 90000,
+          "lineTotal": 900000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-1038.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        },
+        {
+          "id": "l2",
+          "description": "Binder clips",
+          "qty": 20,
+          "unitPrice": 15000,
+          "lineTotal": 300000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-1038.txt",
+            "startLine": 10,
+            "endLine": 10
+          }
+        }
+      ],
+      "number": "INV-1038"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-1042",
+      "vendor": "Zenith Office Supplies",
+      "date": "2026-11-18",
+      "source": {
+        "doc": "INV-1042.txt",
+        "text": "Invoice no: INV-1042\nVendor: Zenith Office Supplies\nDate: 2026-11-18\nReference: DEMO-1042\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nA4 paper ream          12     450.00     5800.00   18%  goods\nDocument wallet         8     250.00     2000.00   18%  goods\nStaples                 4     100.00      400.00   18%  goods\n\nSubtotal: 8200.00\nTax: 1476.00\nTotal: 9676.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 13,
+        "taxTotal": 14,
+        "total": 15
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 820000,
+      "taxTotal": 147600,
+      "total": 967600,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "A4 paper ream",
+          "qty": 12,
+          "unitPrice": 45000,
+          "lineTotal": 580000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-1042.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        },
+        {
+          "id": "l2",
+          "description": "Document wallet",
+          "qty": 8,
+          "unitPrice": 25000,
+          "lineTotal": 200000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-1042.txt",
+            "startLine": 10,
+            "endLine": 10
+          }
+        },
+        {
+          "id": "l3",
+          "description": "Staples",
+          "qty": 4,
+          "unitPrice": 10000,
+          "lineTotal": 40000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-1042.txt",
+            "startLine": 11,
+            "endLine": 11
+          }
+        }
+      ],
+      "number": "INV-1042"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-1043",
+      "vendor": "Zenith Office Supplies",
+      "date": "2026-11-19",
+      "source": {
+        "doc": "INV-1043.txt",
+        "text": "Invoice no: INV-1043\nVendor: Zenith Office Supplies\nDate: 2026-11-19\nReference: DEMO-1043\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nDesk organiser         10     900.00     9000.00   18%  goods\nBinder clips           20     150.00     3000.00   18%  goods\n\nSubtotal: 12000.00\nTax: 2160.00\nTotal: 14160.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 12,
+        "taxTotal": 13,
+        "total": 14
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 1200000,
+      "taxTotal": 216000,
+      "total": 1416000,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "Desk organiser",
+          "qty": 10,
+          "unitPrice": 90000,
+          "lineTotal": 900000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-1043.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        },
+        {
+          "id": "l2",
+          "description": "Binder clips",
+          "qty": 20,
+          "unitPrice": 15000,
+          "lineTotal": 300000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-1043.txt",
+            "startLine": 10,
+            "endLine": 10
+          }
+        }
+      ],
+      "number": "INV-1043"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-2210",
+      "vendor": "Karim Logistics",
+      "date": "2026-11-20",
+      "source": {
+        "doc": "INV-2210.txt",
+        "text": "Invoice no: INV-2210\nVendor: Karim Logistics\nDate: 2026-11-20\nReference: DEMO-2210\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nLocal delivery          4    1500.00     6000.00    5%  service\n\nSubtotal: 6000.00\nTax: 300.00\nTotal: 6300.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 11,
+        "taxTotal": 12,
+        "total": 13
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 600000,
+      "taxTotal": 30000,
+      "total": 630000,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "Local delivery",
+          "qty": 4,
+          "unitPrice": 150000,
+          "lineTotal": 600000,
+          "taxBp": 500,
+          "category": "service",
+          "source": {
+            "doc": "INV-2210.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        }
+      ],
+      "number": "INV-2210"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-3307",
+      "vendor": "Delta Printworks",
+      "date": "2026-11-22",
+      "source": {
+        "doc": "INV-3307.txt",
+        "text": "Invoice no: INV-3307\nVendor: Delta Printworks\nDate: 2026-11-22\nReference: DEMO-3307\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nA4 paper ream          20     620.00    12400.00   18%  goods\n\nSubtotal: 12400.00\nTax: 2232.00\nTotal: 14632.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 11,
+        "taxTotal": 12,
+        "total": 13
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 1240000,
+      "taxTotal": 223200,
+      "total": 1463200,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "A4 paper ream",
+          "qty": 20,
+          "unitPrice": 62000,
+          "lineTotal": 1240000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-3307.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        }
+      ],
+      "number": "INV-3307"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-4410",
+      "vendor": "Nova Digital Traders",
+      "date": "2026-11-25",
+      "source": {
+        "doc": "INV-4410.txt",
+        "text": "Invoice no: INV-4410\nVendor: Nova Digital Traders\nDate: 2026-11-25\nReference: DEMO-4410\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nDisplay adapter         4    3200.00    12800.00   18%  goods\n\nSubtotal: 12800.00\nTax: 2304.00\nTotal: 15104.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 11,
+        "taxTotal": 12,
+        "total": 13
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 1280000,
+      "taxTotal": 230400,
+      "total": 1510400,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "Display adapter",
+          "qty": 4,
+          "unitPrice": 320000,
+          "lineTotal": 1280000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-4410.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        }
+      ],
+      "number": "INV-4410"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-5001",
+      "vendor": "Zenith Office Supplies",
+      "date": "2026-11-28",
+      "source": {
+        "doc": "INV-5001.txt",
+        "text": "Invoice no: INV-5001\nVendor: Zenith Office Supplies\nDate: 2026-11-28\nReference: DEMO-5001\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nArchive box             6     700.00     4200.00   18%  goods\n\nSubtotal: 4200.00\nTax: 756.00\nTotal: 4956.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 11,
+        "taxTotal": 12,
+        "total": 13
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 420000,
+      "taxTotal": 75600,
+      "total": 495600,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "Archive box",
+          "qty": 6,
+          "unitPrice": 70000,
+          "lineTotal": 420000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-5001.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        }
+      ],
+      "number": "INV-5001"
+    },
+    {
+      "type": "contract",
+      "id": "CON-77",
+      "vendor": "Zenith Office Supplies",
+      "date": "2026-11-01",
+      "source": {
+        "doc": "CON-77.txt",
+        "text": "Contract no: CON-77\nVendor: Zenith Office Supplies\nDate: 2026-11-01\nReference: DEMO-0077\n\nSupply agreement\n\nThis agreement renews automatically for 12 months.\nCancellation requires 90 days' written notice.\nEarly termination incurs a penalty of 25% of the balance.\nThe vendor may change prices on 7 days' notice.\n\nDeliveries must include an itemised invoice."
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3
+      },
+      "warnings": [],
+      "number": "CON-77"
+    }
+  ],
+  "findings": [
+    {
+      "rule": "arithmetic",
+      "severity": "high",
+      "docId": "INV-1042",
+      "title": "Line total",
+      "reason": "12 × 450.00 = 5,400.00 but the invoice shows 5,800.00.",
+      "amountAtRisk": 40000,
+      "evidence": [
+        {
+          "doc": "INV-1042.txt",
+          "startLine": 9,
+          "endLine": 9,
+          "snippet": "A4 paper ream          12     450.00     5800.00   18%  goods"
+        }
+      ],
+      "action": "Ask the vendor to correct the line total to 5,400.00.",
+      "id": "f1"
+    },
+    {
+      "rule": "duplicate",
+      "severity": "high",
+      "docId": "INV-1043",
+      "title": "Possible duplicate",
+      "reason": "Zenith Office Supplies billed Rs 14,160 twice, 3 days apart (within 7 days).",
+      "amountAtRisk": 1416000,
+      "evidence": [
+        {
+          "doc": "INV-1043.txt",
+          "startLine": 14,
+          "endLine": 14,
+          "snippet": "Total: 14160.00"
+        },
+        {
+          "doc": "INV-1043.txt",
+          "startLine": 2,
+          "endLine": 2,
+          "snippet": "Vendor: Zenith Office Supplies"
+        },
+        {
+          "doc": "INV-1043.txt",
+          "startLine": 3,
+          "endLine": 3,
+          "snippet": "Date: 2026-11-19"
+        },
+        {
+          "doc": "INV-1038.txt",
+          "startLine": 14,
+          "endLine": 14,
+          "snippet": "Total: 14160.00"
+        },
+        {
+          "doc": "INV-1038.txt",
+          "startLine": 2,
+          "endLine": 2,
+          "snippet": "Vendor: Zenith Office Supplies"
+        },
+        {
+          "doc": "INV-1038.txt",
+          "startLine": 3,
+          "endLine": 3,
+          "snippet": "Date: 2026-11-16"
+        }
+      ],
+      "action": "Compare both orders and confirm that a second payment is due.",
+      "id": "f2"
+    },
+    {
+      "rule": "tax",
+      "severity": "medium",
+      "title": "Tax rate mismatch",
+      "docId": "INV-2210",
+      "amountAtRisk": 78000,
+      "evidence": [
+        {
+          "doc": "INV-2210.txt",
+          "startLine": 9,
+          "endLine": 9,
+          "snippet": "Local delivery          4    1500.00     6000.00    5%  service"
+        }
+      ],
+      "reason": "Demo policy sets service tax at 18%. This line uses 5%, a difference of 780.00 below the demo amount.",
+      "action": "Verify the applicable rate with the vendor before approving the invoice.",
+      "id": "f3"
+    },
+    {
+      "rule": "price",
+      "severity": "medium",
+      "docId": "INV-3307",
+      "title": "Unit price increase",
+      "reason": "Unit price rose from 480.00 on 2026-10-08 to 620.00 (about 29%). The review threshold is 15%.",
+      "amountAtRisk": 280000,
+      "evidence": [
+        {
+          "doc": "INV-3307.txt",
+          "startLine": 9,
+          "endLine": 9,
+          "snippet": "A4 paper ream          20     620.00    12400.00   18%  goods"
+        }
+      ],
+      "action": "Ask for the agreed price or an explanation of the increase.",
+      "id": "f4"
+    },
+    {
+      "rule": "vendor",
+      "severity": "high",
+      "docId": "INV-4410",
+      "title": "Vendor missing from list",
+      "reason": "Nova Digital Traders is absent from the approved vendor list in the demo policy.",
+      "amountAtRisk": 1510400,
+      "evidence": [
+        {
+          "doc": "INV-4410.txt",
+          "startLine": 2,
+          "endLine": 2,
+          "snippet": "Vendor: Nova Digital Traders"
+        },
+        {
+          "doc": "INV-4410.txt",
+          "startLine": 13,
+          "endLine": 13,
+          "snippet": "Total: 15104.00"
+        }
+      ],
+      "action": "Confirm vendor approval with the buyer before releasing payment.",
+      "id": "f5"
+    },
+    {
+      "rule": "clause",
+      "severity": "medium",
+      "docId": "CON-77",
+      "title": "Automatic renewal",
+      "action": "Check the renewal date and how to opt out.",
+      "reason": "The text matches the contract review phrase “renews automatically”.",
+      "amountAtRisk": null,
+      "evidence": [
+        {
+          "doc": "CON-77.txt",
+          "startLine": 8,
+          "endLine": 8,
+          "snippet": "This agreement renews automatically for 12 months."
+        }
+      ],
+      "id": "f6"
+    },
+    {
+      "rule": "clause",
+      "severity": "medium",
+      "docId": "CON-77",
+      "title": "Long notice period",
+      "action": "Check whether you can give notice in time.",
+      "reason": "90 days exceeds the 60-day notice limit.",
+      "amountAtRisk": null,
+      "evidence": [
+        {
+          "doc": "CON-77.txt",
+          "startLine": 9,
+          "endLine": 9,
+          "snippet": "Cancellation requires 90 days' written notice."
+        }
+      ],
+      "id": "f7"
+    },
+    {
+      "rule": "clause",
+      "severity": "medium",
+      "docId": "CON-77",
+      "title": "Early termination penalty",
+      "action": "Confirm the cost of ending the agreement early.",
+      "reason": "The text matches the contract review phrase “Early termination incurs a penalty”.",
+      "amountAtRisk": null,
+      "evidence": [
+        {
+          "doc": "CON-77.txt",
+          "startLine": 10,
+          "endLine": 10,
+          "snippet": "Early termination incurs a penalty of 25% of the balance."
+        }
+      ],
+      "id": "f8"
+    },
+    {
+      "rule": "clause",
+      "severity": "medium",
+      "docId": "CON-77",
+      "title": "Vendor price changes",
+      "action": "Request written approval before price changes.",
+      "reason": "The text matches the contract review phrase “vendor may change prices”.",
+      "amountAtRisk": null,
+      "evidence": [
+        {
+          "doc": "CON-77.txt",
+          "startLine": 11,
+          "endLine": 11,
+          "snippet": "The vendor may change prices on 7 days' notice."
+        }
+      ],
+      "id": "f9"
+    }
+  ],
+  "summary": {
+    "documents": 8,
+    "findings": 9,
+    "amountAtRisk": 3324400,
+    "cleanDocuments": 2
+  }
+}

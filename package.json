@@ -11,7 +11,8 @@
     "dev": "node server/index.js --dev",
     "build": "vite build client",
     "start": "node server/index.js",
-    "test": "node --test"
+    "test": "node --test",
+    "cache": "node server/cache.js"
   },
   "dependencies": {
     "express": "5.2.1",

@@ -5,9 +5,15 @@ import {extract} from './extract.js'
 import {summarize} from './report.js'
 import {run as arithmetic} from './checks/arithmetic.js'
 import {run as duplicate} from './checks/duplicates.js'
-const checks=[arithmetic,duplicate]
+import {run as tax} from './checks/tax.js'
+import {run as price} from './checks/priceHistory.js'
+import {run as vendor} from './checks/vendor.js'
+import {run as clause} from './checks/clauses.js'
+const checks=[arithmetic,duplicate,tax,price,vendor,clause]
+const data=name=>JSON.parse(fs.readFileSync(new URL('../data/'+name+'.json',import.meta.url),'utf8'))
+const defaultPolicy=data('policy'), defaultHistory=data('history')
 
-export function auditBatch(input,policy={},history=[],batch='custom') {
+export function auditBatch(input,policy=defaultPolicy,history=defaultHistory,batch='custom') {
   const ids=new Set()
   const documents=input.map(item=>{
     const number=item.number??item.id

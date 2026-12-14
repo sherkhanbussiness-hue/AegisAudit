@@ -1,0 +1,13 @@
+{
+  "note": "Tax rates are demo values. Verify against official rates before real use.",
+  "taxRates": {
+    "goods": 1800,
+    "service": 1800
+  },
+  "approvedVendors": [
+    "Zenith Office Supplies",
+    "Karim Logistics",
+    "Delta Printworks"
+  ],
+  "priceJumpPercent": 15
+}
