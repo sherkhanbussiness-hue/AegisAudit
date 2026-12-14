@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node server/index.js --dev",
     "build": "vite build client",
+    "build:portable": "node scripts/portable.js",
     "start": "node server/index.js",
     "test": "node --test",
     "cache": "node server/cache.js"

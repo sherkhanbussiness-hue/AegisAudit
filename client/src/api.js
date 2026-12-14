@@ -1,3 +1,9 @@
+export async function previewBatch(batch) {
+  const response=await fetch('/api/samples/'+batch)
+  if (!response.ok) throw Error('Preview unavailable.')
+  return response.json()
+}
+
 const message="Couldn't audit those documents. Check the files and try again, or choose a sample."
 export async function audit(request) {
   const signal=AbortSignal.timeout(5000)

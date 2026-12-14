@@ -1,7 +1,7 @@
 import React,{useState,useEffect} from 'react'
 import Review from './components/Review.jsx'
 import LineEditor from './components/LineEditor.jsx'
-import {audit} from './api.js'
+import {audit,previewBatch} from './api.js'
 import BatchBar from './components/BatchBar.jsx'
 import DocumentPage from './components/DocumentPage.jsx'
 import FindingPanel,{Severity} from './components/FindingPanel.jsx'
@@ -24,7 +24,7 @@ export default function App(){
   }
   useEffect(()=>{
     let valid=true
-    fetch('/api/samples/'+batch).then(r=>r.json()).then(d=>{if(valid&&Array.isArray(d)) setPreview(d)})
+    previewBatch(batch).then(d=>{if(valid&&Array.isArray(d)) setPreview(d)})
       .catch(()=>{if(valid)setError('Preview unavailable. Press Run audit to try again.')})
     return ()=>{valid=false}
   },[batch])

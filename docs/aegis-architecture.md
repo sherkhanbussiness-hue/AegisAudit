@@ -53,7 +53,7 @@ aegisaudit/
     engine.test.js
 ```
 
-Adding a check means adding one file in `server/engine/checks/` that exports `run(ctx) -> findings[]`, where `ctx` is `{ invoices, contracts, policy, history }`. Register it in the list at the top of `audit.js`. Say this in the README. It is the contribution path judges look for.
+Adding a check means adding one file in `server/engine/checks/` that exports `run(ctx) -> findings[]`, where `ctx` is `{ invoices, contracts, policy, history }`. Register it in the shared list at the top of `core.js`. Say this in the README. It is the contribution path judges look for.
 
 ## Money
 

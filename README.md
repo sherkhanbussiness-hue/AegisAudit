@@ -36,6 +36,14 @@ For the separately packaged offline demo with the built client and production de
 | `npm run build` then `npm start` | Build and serve the production client on the same port |
 | `node server/engine/audit.js fixtures/month-end` | Print a local folder's text audit as JSON |
 
+## Portable demo and Vercel
+
+Run `npm run build:portable` after installation. The result, `portable/index.html`, also opens directly in a browser. This build includes the fictional samples, editable document validation, policy, history and the six shared checks. It runs the audit in the browser without calling Express. The CLI and saved-report API remain available in the original Node version. If the clipboard is blocked, copy the displayed draft manually.
+
+For a one-time deployment, sign in at [Vercel Drop](https://vercel.com/drop), upload the portable folder or a ZIP containing index.html at its root, name the project and select Deploy. Use only fictional demo data. For a Git-connected deployment, import the project root, use the included vercel.json and leave build and output overrides off. The portable output directory is dedicated to the public website. Never place private files there.
+
+Verify the public URL in a private browser window. Month-end should produce nine findings with Rs 33,244. Clean batch should produce zero. Keep a local copy for offline presentation. Publishing a site does not publish the required source repository.
+
 ## Demo
 
 The [three-minute walkthrough](docs/aegis-demo.md) starts with seven invoices and one contract. The clean sample has three invoices and zero findings. Backup recording link — {{BACKUP_RECORDING_URL}}.
@@ -66,7 +74,7 @@ AegisAudit checks what rules can prove. It does not judge intent, and it does no
 
 ## Add a check
 
-Create one file in `server/engine/checks/` exporting `run(ctx)` and register it in the list in `server/engine/audit.js`. The context contains invoices, contracts, policy and history. Return an array of findings with a rule, severity, document ID, title, reason, cited evidence, action and integer amount or null. Use `cite` from `extract.js`. Return an empty array for insufficient evidence. Add a readable rule label in the panel if needed. Run tests, refresh caches and repeat the walkthrough.
+Create one file in `server/engine/checks/` exporting `run(ctx)` and register it in the list in `server/engine/core.js`. The context contains invoices, contracts, policy and history. Return an array of findings with a rule, severity, document ID, title, reason, cited evidence, action and integer amount or null. Use `cite` from `extract.js`. Return an empty array for insufficient evidence. Add a readable rule label in the panel if needed. Run tests, refresh caches and repeat the walkthrough.
 
 ## Team contributions
 
