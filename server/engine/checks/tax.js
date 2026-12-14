@@ -22,9 +22,9 @@ export function run({invoices,policy}) {
     if (!Number.isInteger(bp) || bp===l.taxBp) continue
     const difference=tax(l.lineTotal,l.taxBp)-tax(l.lineTotal,bp)
     findings.push({rule:'tax',severity:'medium',title:'Tax rate mismatch',docId:d.id,
-      direction:difference<0?'below':'above',amountAtRisk:Math.abs(difference),evidence:[cite(d,l.source.startLine)],
+      direction:l.taxBp<bp?'below':'above',amountAtRisk:Math.abs(difference),evidence:[cite(d,l.source.startLine)],
       reason:'Demo policy sets '+l.category+' tax at '+rate(bp)+'. This line uses '+rate(l.taxBp)+
-        ', a difference of '+formatMoney(Math.abs(difference))+(difference<0?' below':' above')+' the demo amount.',
+        ', a difference of '+formatMoney(Math.abs(difference))+(l.taxBp<bp?' below':' above')+' the demo amount.',
       action:'Verify the applicable rate with the vendor before approving the invoice.'})
   }
   return findings

@@ -4,21 +4,23 @@ import LineEditor from './components/LineEditor.jsx'
 import Trial from './components/Trial.jsx'
 import {downloadReport} from './reportCsv.js'
 import Workspace from './tools/Workspace.jsx'
-import {requestFor,exampleQueue} from './tools/records.js'
+import {requestFor,exampleQueue} from '../../server/engine/records.js'
 import {audit,previewBatch,offline,reconcileBatch} from './api.js'
 import BatchBar from './components/BatchBar.jsx'
 import DocumentPage from './components/DocumentPage.jsx'
 import FindingPanel,{Severity} from './components/FindingPanel.jsx'
 import RiskBlock from './components/RiskBlock.jsx'
 
+const launchExample=new URLSearchParams(location.search).get('demo')==='linked'
 export default function App(){
+  const [returnTo,setReturnTo]=useState(null)
   const [page,setPage]=useState('review'),[queue,setQueue]=useState([])
   const [lastQueue,setLastQueue]=useState(null)
   const [trial,setTrial]=useState(false), [original,setOriginal]=useState(null)
   const [batch,change]=useState('month-end'), [report,setReport]=useState(null)
   const [preview,setPreview]=useState([]), [current,setCurrent]=useState('INV-1042')
   const [active,setActive]=useState(null), [sheet,show]=useState(false)
-  const [error,setError]=useState(''), [busy,setBusy]=useState(false)
+  const [error,setError]=useState(''), [busy,setBusy]=useState(launchExample)
   const [decisions,setDecisions]=useState({})
   const docs=report?.documents??preview, flags=report?.findings??[]
   const doc=docs.find(d=>d.id===current)??docs[0]
@@ -40,12 +42,15 @@ export default function App(){
       .catch(()=>{if(valid)setError('Preview unavailable. Press Run audit to try again.')})
     return ()=>{valid=false}
   },[batch,report,busy,error])
+  useEffect(()=>{if(launchExample)example()},[])
   function select(f){
+    setReturnTo(null)
     document.querySelector('aside')?.scrollTo(0,0)
     document.querySelector('.panel')?.scrollTo(0,0)
     setActive(f); setCurrent(f.docId); show(matchMedia('(max-width:899px)').matches)
   }
-  function open(id){
+  function open(id,from=null){
+    setReturnTo(from)
     document.querySelector('aside')?.scrollTo(0,0)
     setCurrent(id); setActive(flags.find(f=>f.docId===id)); show(false)
   }
@@ -103,26 +108,27 @@ export default function App(){
       document.querySelector('aside')?.scrollTo(0,0)
       const lead=processQueue?r.findings.find(f=>f.rule==='receiving'||f.rule==='payment'):null
       const id=edited?.id??lead?.docId??r.findings[0]?.docId??r.documents[0].id
-      setReport(r);setCurrent(id);setActive(r.findings.find(f=>f.docId===id));show(false)
+      setReturnTo(null);setReport(r);setCurrent(id);setActive(lead??r.findings.find(f=>f.docId===id));show(false)
       setDecisions({})
       return true
     }catch(e){
+      if(!files)window.scrollTo(0,0)
       if(!files)setError(e.name==='TimeoutError'?'The audit timed out. Your queue is unchanged.':e.message)
       return false
     }finally{setBusy(false)}
   }
   return <>
-    <Workspace {...{page,go,queue,setQueue,example,offline,busy}} start={records=>run(null,null,records)}/>
-    {page!=='review'&&error&&<p role="alert" className="notice">{error}</p>}
+    <Workspace {...{page,go,queue,setQueue,example,offline,busy,error}} start={records=>run(null,null,records)}/>
     {page==='review'&&<>
     {trial&&<Trial original={original} submit={files=>run(null,files)} close={()=>setTrial(false)} offline={offline} busy={busy}/>}
     <BatchBar batch={batch} busy={busy} report={report} offline={offline} decisions={decisions}
       trial={()=>setTrial(true)} next={next} download={()=>downloadReport(report,decisions)}
-      change={b=>{change(b);setOriginal(null);setReport(null);setPreview([]);setDecisions({});setActive(null);setCurrent('INV-1042');show(false);setError('')}} run={()=>run()}/>
+      change={b=>{setReturnTo(null);change(b);setOriginal(null);setReport(null);setPreview([]);setDecisions({});setActive(null);setCurrent('INV-1042');show(false);setError('')}} run={()=>run()}/>
     {linked&&<div className="linkedNote"><b>Linked audit</b>
       <span>{queue!==lastQueue?'Queue changed. Run the audit again to refresh this report.':
         'Reviewing '+lastQueue.filter(r=>r.enabled).length+' selected records. Edit the source to recheck.'}</span>
       <button onClick={()=>go('queue')}>Review queue</button></div>}
+    {returnTo&&<div className="linkedNote"><span>Viewing a cited document</span><button onClick={()=>select(returnTo)}>Back to {returnTo.docId}</button></div>}
     {missing.map((m,i)=><p className="notice" key={i}>{m.id} — {m.message}</p>)}
     {report?.notice&&<p role="status" className="notice">{report.notice}</p>}
     {report?.batch==='custom'&&<p className="notice">Reviewer copy. Evidence reflects your edits. Run audit restores the original batch.</p>}
@@ -138,7 +144,7 @@ export default function App(){
             {d.warnings.length>0&&<small>Check extraction</small>}
             {first&&flags.some(f=>f.docId===d.id&&decisions[f.id])&&<small>{flags.filter(f=>f.docId===d.id&&decisions[f.id]).length} reviewed</small>}</button>
         })}</div>
-        {report&&<p>{report.summary.cleanDocuments} documents with no findings</p>}
+        {report&&<p>{report.summary.cleanDocuments} {report.summary.cleanDocuments===1?'document':'documents'} with no findings</p>}
       </nav>
       {doc&&<div className="sourceColumn"><DocumentPage key={(report?.auditedAt||batch)+doc.id} doc={doc} findings={local}
         active={active} select={select} animate={true} links={report?.links?.filter(l=>l.docId===doc.id)}/>
@@ -157,8 +163,9 @@ export default function App(){
           <RiskBlock key={report.auditedAt} amount={total} count={pending.length} priced={bills.length} overlap={overlap}
             accepted={flags.length-pending.length}
             stagger={Math.max(0,report.findings.filter(f=>f.docId===flags[0]?.docId).length-1)*100}/>
-          {!flags.length&&!warning&&!missing.length&&<p role="status" className="clean">No problems found in this batch.</p>}
-          <FindingPanel documents={docs} open={open} active={active} findings={local} select={select} close={()=>show(false)} decisions={decisions} doc={doc}>
+          {!flags.length&&!warning&&!missing.length&&<p role="status" className="clean">No problems found in this batch.
+            {docs.some(d=>d.coverage?.length>0)&&<small>Some checks lack evidence. Open Check limits on each document.</small>}</p>}
+          <FindingPanel documents={docs} open={id=>open(id,active)} active={active} findings={local} select={select} close={()=>show(false)} decisions={decisions} doc={doc}>
             {!!flags.length&&<Review key={JSON.stringify(decisions)} report={report} active={active} decisions={decisions} decide={decide}/>}
             {!linked&&doc.type==='invoice'&&!doc.warnings.length&&<LineEditor key={doc.id+report.auditedAt} doc={doc} busy={busy} save={run}/>}
           </FindingPanel>

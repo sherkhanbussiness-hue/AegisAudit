@@ -14,6 +14,12 @@
 .sourceColumn article{min-height:calc(100vh - 168px);padding:24px 8px 40px;container-type:inline-size}
 .page{font-size:clamp(13px,2.18cqw,16px)}
 .line{min-height:36px}
+.calculation,.lineIssues{display:flex;gap:6px 18px;font:13px var(--sans);margin:6px 0 8px 6ch;flex-wrap:wrap}
+.calculation{background:var(--desk);padding:8px 10px;max-width:64ch;width:fit-content}
+.calculation b{font:600 13px var(--mono)}
+.lineIssues button{padding:5px 8px;font-size:13px}
+.lineIssues [aria-pressed=true]{color:white;background:var(--ink)}
+.clean small{display:block;margin-top:6px;font-size:13px;color:var(--ink-soft)}
 button:not(:disabled):hover{border-color:var(--ink)}
 button.run:not(:disabled):hover{background:#085d64}
 .intro{padding:28px 24px}
@@ -131,6 +137,13 @@ button.run:not(:disabled):hover{background:#085d64}
   .workspaceTitle p{font-size:15px}
   .queueRow{gap:12px}
   .queueRow .formActions{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .batchBar{grid-template-columns:minmax(0,1fr) auto}
+  .batchBar .try{grid-column:1/-1;order:0;justify-self:stretch;text-align:center;min-height:34px;padding:6px}
+  .batchBar .run{padding:8px 16px;font-size:13px}
+  .batchBar select{font-size:14px}
+  .calculation,.lineIssues{max-width:calc(100vw - 96px);margin-left:38px}
 }
 @media(max-width:540px){
   .desk{padding:12px}

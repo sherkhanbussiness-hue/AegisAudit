@@ -7,6 +7,7 @@ export function run({invoices}) {
     function check(title, formula, expected, actual, n, proof=[]) {
       if (actual===expected) return
       findings.push({rule:'arithmetic',severity:'high',docId:d.id,title,
+        calculation:{expected,printed:actual,difference:actual-expected},
         reason:formula+' = '+money(expected)+' but the invoice shows '+money(actual)+'.',
         amountAtRisk:Math.max(0,actual-expected),
         evidence:[n,...proof].map(i=>cite(d,i)),

@@ -1,4 +1,4 @@
-import {readTextBatch} from './validate.js'
+import {readTextBatch,InvalidDocument} from './validate.js'
 import {summarize} from './report.js'
 import {matchOrders} from './checks/receiving.js'
 import {matchPayments} from './checks/payments.js'
@@ -57,9 +57,11 @@ function order(r,index){
     const received=count(row.received,k+' delivery',99999,1)
     return {id:code(row.id,k),date:acceptedOn,received,rejected:count(row.rejected,k+' rejects',received)}
   })
+  const quantity=count(r.quantity,where+' quantity',99999,1)
+  const price=count(r.price,where+' price',99999999999,1)
+  requireField(quantity*price<=99999999999,where+' exceeds the order value limit.')
   return {...header,sku:code(r.sku,where+' item'),unit:label(r.unit,where+' unit'),
-    quantity:count(r.quantity,where+' quantity',99999,1),
-    price:count(r.price,where+' price',99999999999,1),receipts:distinct(receipts,'receipt')}
+    quantity,price,receipts:distinct(receipts,'receipt')}
 }
 function payment(r,index){
   const where='Payment '+(index+1),header=base(r,where)
@@ -73,7 +75,11 @@ export function reconcile(input,runAudit){
   const files=array(input.files,8,'source documents')
   requireField(files.length>0,'Include an invoice or service bill.')
   let documents
-  try{documents=readTextBatch(files)}catch{throw new InvalidRecord('Check the text documents and their layout.')}
+  try{documents=readTextBatch(files)}catch(e){
+    if(e instanceof InvalidDocument)throw e
+    throw new InvalidRecord('Check the text documents and their layout.')
+  }
+  requireField(documents.some(d=>d.type==='invoice'),'Include an invoice or service bill.')
   const orders=distinct(array(input.orders??[],8,'orders').map(order),'order')
   const payments=distinct(array(input.payments??[],48,'payments').map(payment),'payment')
   const report=runAudit(documents)

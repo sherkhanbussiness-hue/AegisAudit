@@ -1,5 +1,6 @@
-import {formatMoney,parseMoney,rupees} from '../../../server/engine/money.js'
-import {readTextBatch} from '../../../server/engine/validate.js'
+import {formatMoney,parseMoney,rupees} from './money.js'
+import {vendorKey} from './identity.js'
+import {readTextBatch} from './validate.js'
 
 export const tools=[
   {key:'invoice',name:'Invoice maker',summary:'Issue a supplier invoice and check it before payment.'},
@@ -74,6 +75,7 @@ function billing(kind,v){
 function receiving(v){
   const order={id:id(v.id),date:day(v.date),vendor:label(v.vendor),currency:'PKR',sku:id(v.sku),unit:label(v.unit),
     quantity:qty(v.quantity),price:price(v.price)}
+  check(order.quantity*order.price<=99999999999,'Reduce the order total to at most Rs 999,999,999.99.')
   order.receipts=v.receipts.map(r=>{
     const received=qty(r.received),rejected=qty(r.rejected,true)
     check(day(r.date)>=order.date,'Delivery cannot predate the order.')
@@ -95,7 +97,7 @@ function ledger(v){
 }
 export function makeRecord(kind,values){
   const data=kind==='order'?receiving(values):kind==='ledger'?ledger(values):billing(kind,values)
-  const key=JSON.stringify([kind,label(values.vendor).toLowerCase().replace(/\s+/g,' '),id(values.id)])
+  const key=JSON.stringify([kind,vendorKey(label(values.vendor)),id(values.id)])
   return {kind,values,key,...data}
 }
 export function updateQueue(queue,record,editKey){

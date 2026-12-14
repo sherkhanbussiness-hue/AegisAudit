@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import {once} from 'node:events'
 import app from '../api/v2/reconcile.js'
 import {auditBatch} from '../server/engine/audit.js'
+import {reportCsv} from '../client/src/reportCsv.js'
+import {disputeEmails} from '../server/engine/disputeEmail.js'
 import {reconcile} from '../server/engine/reconcile.js'
-import {defaults,makeRecord,exampleQueue,requestFor,updateQueue} from '../client/src/tools/records.js'
+import {defaults,makeRecord,exampleQueue,requestFor,updateQueue} from '../server/engine/records.js'
 
 const demo=()=>requestFor(exampleQueue())
 const run=input=>reconcile(input,auditBatch)
@@ -98,13 +100,47 @@ test('Conflicting references fail and ambiguous payments stay unallocated',()=>{
   x.payments.push({...x.payments[0],amount:100})
   assert.throws(()=>run(x),/Conflicting/)
 })
+test('A duplicate by amount needs the same vendor and no more than seven elapsed days',()=>{
+  const count=date=>findings({files:[invoice({}),invoice({date,id:'NEW'})]},'duplicate').length
+  assert.equal(count('2026-12-11'),1)
+  assert.equal(count('2026-12-12'),0)
+})
+test('The CSV preserves evidence for the reviewer, while the vendor draft omits ledger entries',()=>{
+  const report=run(demo())
+  const payment=report.findings.find(f=>f.rule==='payment')
+  const decisions={[payment.id]:'dispute'}
+  const csv=reportCsv(report,decisions)
+  assert.ok(csv.includes('TX-3')&&csv.includes('500.00')&&csv.includes('below')&&csv.includes('DEMO-PO-41'))
+  const [draft]=disputeEmails(report,decisions)
+  assert.ok(draft.text.includes('500 overpaid')&&!draft.text.includes('TX-')&&!draft.text.includes('Karim'))
+})
+test('Bad documents report a position and never echo rejected text',()=>{
+  const input=demo()
+  input.files[1]=input.files[1].replace('Currency: PKR','Currency: PRIVATE')
+  assert.throws(()=>run(input),e=>e.details.code==='INVALID_DOCUMENT'&&e.details.document===2&&
+    e.details.line===5&&!JSON.stringify(e.details).includes('PRIVATE'))
+})
+test('Order bounds and missing invoices are checked consistently',()=>{
+  const large={...defaults().order,quantity:'99999',price:'999999999.99'}
+  assert.throws(()=>makeRecord('order',large),/order total/)
+  const input=demo()
+  input.orders[0].price=99999999999
+  assert.throws(()=>run(input),/order value limit/)
+  assert.throws(()=>run({files:[input.files[2]]}),/Include an invoice/)
+})
 test('Hosted reconciliation entry validates the same request as the portable engine',async t=>{
   const server=app.listen(0,'127.0.0.1')
   await once(server,'listening')
   t.after(()=>server.close())
   const post=input=>fetch('http://127.0.0.1:'+server.address().port+'/api/v2/reconcile',
     {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)})
+  const read=await fetch('http://127.0.0.1:'+server.address().port+'/api/v2/reconcile')
+  assert.equal(read.headers.get('cache-control'),'no-store')
+  const fixture=await read.json()
+  assert.equal(fixture.demo,true)
   const r=await (await post(demo())).json()
+  assert.deepEqual(fixture.summary,r.summary)
+  assert.equal(fixture.summary.amountAtRisk,224000)
   assert.deepEqual(r.findings,run(demo()).findings)
   assert.equal(r.batch,'workspace')
   for(const input of [{},{...demo(),summary:{}},{...demo(),payments:[null]},{...demo(),orders:[{currency:'EUR'}]}])

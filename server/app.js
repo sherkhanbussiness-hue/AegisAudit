@@ -3,7 +3,8 @@ import express from 'express'
 import {fileURLToPath} from 'node:url'
 import {reconcile,InvalidRecord} from './engine/reconcile.js'
 import {extract} from './engine/extract.js'
-import {readDocuments,readTextBatch} from './engine/validate.js'
+import {requestFor,exampleQueue} from './engine/records.js'
+import {readDocuments,readTextBatch,InvalidDocument} from './engine/validate.js'
 import {auditBatch,auditFolder} from './engine/audit.js'
 
 // Both Node and Vercel serve this app. Only the local launcher opens a port.
@@ -38,17 +39,27 @@ app.post('/api/audit',express.json({limit:'256kb',inflate:false}),(req,res)=>{
   let documents
   try {
     documents=input.files ? readTextBatch(input.files) : readDocuments(input.documents)
-  } catch {
+  } catch (e){
+    if(e instanceof InvalidDocument)return res.status(400).json(e.details)
     return res.status(400).json({error:'Check the document layout, size and values.'})
   }
   res.json(auditBatch(documents,undefined,undefined,input.files?'import':'custom'))
 })
+const compare=input=>reconcile(input,docs=>auditBatch(docs,undefined,undefined,'workspace'))
+// A read-only, reproducible demonstration of the same checks used for submitted batches.
+app.get('/api/v2/reconcile',(_,res)=>{
+  const {auditedAt,summary,findings,links}=compare(requestFor(exampleQueue()))
+  res.json({demo:true,auditedAt,currency:'PKR',unit:'paisa',summary,
+    findings:findings.map(({docId,rule,title,amountAtRisk,direction})=>({docId,rule,title,amountAtRisk,direction})),
+    matches:links.map(({kind,id,status,message})=>({kind,id,status,message}))})
+})
 app.post('/api/v2/reconcile',express.json({limit:'256kb',inflate:false}),(req,res)=>{
   if(!req.is('application/json'))return res.status(415).json({error:'Use a JSON request.'})
   try{
-    res.json(reconcile(req.body,docs=>auditBatch(docs,undefined,undefined,'workspace')))
+    res.json(compare(req.body))
   }catch(err){
-    if(err instanceof InvalidRecord)return res.status(400).json({error:err.message})
+    if(err instanceof InvalidDocument)return res.status(400).json(err.details)
+    if(err instanceof InvalidRecord)return res.status(400).json({error:err.message,code:'INVALID_RECORD'})
     throw err
   }
 })

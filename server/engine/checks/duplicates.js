@@ -1,3 +1,4 @@
+import {vendorKey} from '../identity.js'
 import {cite} from '../extract.js'
 import {rupees} from '../money.js'
 
@@ -6,8 +7,7 @@ export function run({invoices}) {
   const results=[]
   for (const [i,d] of sorted.entries()) {
     const days = a => (Date.parse(d.date)-Date.parse(a.date))/86400000
-    const normal=s=>s.trim().toLowerCase().replace(/\s+/g,' ')
-    const earlier=sorted.slice(0,i).reverse().filter(a=>normal(a.vendor)===normal(d.vendor))
+    const earlier=sorted.slice(0,i).reverse().filter(a=>vendorKey(a.vendor)===vendorKey(d.vendor))
     const sameNumber=earlier.find(a=>(a.number??a.id)===(d.number??d.id))
     const match=sameNumber || earlier.find(a=>a.total===d.total && days(a)<=7 &&
       !(a.period&&d.period&&a.period!==d.period))

@@ -1,6 +1,6 @@
 {
   "batch": "month-end",
-  "auditedAt": "2026-12-14T19:00:39.796Z",
+  "auditedAt": "2026-12-14T19:12:39.764Z",
   "documents": [
     {
       "type": "invoice",
@@ -409,6 +409,11 @@
       "severity": "high",
       "docId": "INV-1042",
       "title": "Line total",
+      "calculation": {
+        "expected": 540000,
+        "printed": 580000,
+        "difference": 40000
+      },
       "reason": "12 × 450.00 = 5,400.00 but the invoice shows 5,800.00.",
       "amountAtRisk": 40000,
       "evidence": [

@@ -1,6 +1,5 @@
 import React,{useState} from 'react'
-import {defaults,makeRecord,tools,updateQueue} from './records.js'
-import {rupees} from '../../../server/engine/money.js'
+import {defaults,makeRecord,tools,updateQueue} from '../../../server/engine/records.js'
 
 const paths={
   review:'M4 3h12v8M4 3v18h9M7 7h6M7 11h3M20 16a4 4 0 1 1-8 0 4 4 0 1 1 8 0M19 19l3 3',
@@ -144,8 +143,8 @@ function Queue({queue,setQueue,start,edit,go,offline,busy,example}){
   </main>
 }
 
-export default function Workspace({page,go,queue,setQueue,start,example,offline,busy}){
-  const [drafts,setDrafts]=useState(defaults)
+export default function Workspace({page,go,queue,setQueue,start,example,offline,busy,error:auditError}){
+  const [drafts,setDrafts]=useState({})
   const [editing,setEditing]=useState({})
   const [error,setError]=useState('')
   const navigate=p=>{setError('');go(p)}
@@ -156,7 +155,7 @@ export default function Workspace({page,go,queue,setQueue,start,example,offline,
   }
   const def=tools.find(t=>t.key===page)
   let record,problem
-  const v=drafts[page]
+  const v=drafts[page]??queue.find(r=>r.kind===page)?.values??defaults()[page]
   if(def)try{record=makeRecord(page,v)}catch(e){problem=e.message}
   const change=(k,n)=>{setDrafts({...drafts,[page]:{...v,[k]:n}});setError('')}
   const connect=b=>{
@@ -165,9 +164,10 @@ export default function Workspace({page,go,queue,setQueue,start,example,offline,
     setDrafts({...drafts,[page]:{...v,...match}})
   }
   const prior=record&&queue.find(r=>r.key===(editing[page]||record.key))
-  function stage(audit){
+  const canCopy=prior&&prior.key!==record.key&&!queue.some(r=>r.key===record.key)
+  function stage(audit,copy=false){
     try{
-      const next=updateQueue(queue,record,editing[page])
+      const next=updateQueue(queue,record,copy?null:prior?.key)
       setQueue(next)
       setEditing({...editing,[page]:record.key})
       setError('')
@@ -185,6 +185,7 @@ export default function Workspace({page,go,queue,setQueue,start,example,offline,
       </div>
       <small className="mode">{offline?'Offline demo':'Demo data only'}</small>
     </div>
+    {page!=='review'&&auditError&&<p role="alert" className="notice">{auditError}</p>}
     {def&&<main className="desk">
       <div className="workspaceTitle"><div><h1>{def.name}</h1><p>{def.summary}</p></div>
         <button disabled={busy} onClick={()=>{
@@ -196,10 +197,11 @@ export default function Workspace({page,go,queue,setQueue,start,example,offline,
           {error&&<p className="problem" role="alert">{error}</p>}
           <div className="formActions">
             <button disabled={busy||!record} className="solid" onClick={()=>stage(false)}>{prior?'Update queue':'Add to queue'}</button>
+            {canCopy&&<button disabled={busy} onClick={()=>stage(false,true)}>Save as new</button>}
             {(record?.texts||queue.some(r=>r.texts&&r.enabled))&&<button className="run" disabled={busy||!record}
               onClick={()=>stage(true)}>{busy?'Checking...':'Send and audit'}</button>}
           </div>
-          <p className="privacy">{prior?'Updating replaces the previous selection for this record. ':''}
+          <p className="privacy">{prior?'Updating replaces '+prior.values.id+' in the queue. ':''}
             Fictional records only. {offline?'This copy runs locally.':'An audit sends the selected records to the server.'} Rates are demo values.</p>
         </div>
         <Preview record={record} error={problem}/>

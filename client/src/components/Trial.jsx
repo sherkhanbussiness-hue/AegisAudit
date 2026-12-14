@@ -44,9 +44,10 @@ export default function Trial({original,submit,close,busy,offline}){
   }
   async function run(){
     for(const [i,s] of texts.entries()){
-      try {readTextBatch([s])} catch {
+      try {readTextBatch([s])} catch (e){
+        const line=e.details?.line
         setIndex(i)
-        setError('Check document '+(i+1)+'. Follow the sample headings, PKR amounts and dates. Use up to 64 lines of 300 characters each.')
+        setError('Check document '+(i+1)+(line?', line '+line:'')+'. Follow the sample headings, PKR amounts and dates. Use up to 64 lines of 300 characters each.')
         return
       }
     }
@@ -56,7 +57,7 @@ export default function Trial({original,submit,close,busy,offline}){
   return <dialog ref={dialog} className="trial" aria-labelledby="trialTitle"
     onCancel={e=>{e.preventDefault();if(!busy)close()}}>
     <h2 id="trialTitle">Try a test invoice</h2>
-    <p>Change a number in this example, or open up to eight .txt invoices and contracts in the same format.</p>
+    <p>Change a number in this example, or open up to eight .txt invoices and contracts in the same format. Use UTF-8 and up to 6,000 characters per file, 64 lines and 300 characters per line.</p>
     <p className="privacy"><b>Fictional data only.</b> {offline?'This copy runs in your browser.':'Running the audit sends the text to the audit server.'} A new audit clears previous decisions.</p>
     <fieldset disabled={busy||reading}>
       <div className="trialActions">

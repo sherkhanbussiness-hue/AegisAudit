@@ -19,17 +19,30 @@ function checkText(text){
 
 // Synthetic file names avoid treating client input as a path. The array order
 // stays fixed when the reviewer edits two documents with the same number.
+export class InvalidDocument extends Error {
+  constructor(index,line){
+    super('Check document '+(index+1)+(line?', line '+line:'')+'. Follow the sample layout, PKR amounts and dates.')
+    this.details={error:this.message,code:'INVALID_DOCUMENT',document:index+1,line:line??null}
+  }
+}
 export function readTextBatch(files){
   requireValid(Array.isArray(files) && files.length>0 && files.length<=8)
   return files.map((text,index)=>{
+    try{return readOne(text,index)}
+    catch(e){
+      if(e instanceof InvalidDocument)throw e
+      throw new InvalidDocument(index)
+    }
+  })
+}
+function readOne(text,index){
     checkText(text)
     const d=extract(text,'Document-'+(index+1)+'.txt')
     string(d.id,80); string(d.vendor,120)
-    requireValid(!d.warnings.length)
+    if(d.warnings.length)throw new InvalidDocument(index,d.warnings[0].line)
     if(d.type==='contract') requireValid(d.source.text.split('\n').some((s,i)=>
       i>0 && s.trim() && !/^(Vendor|Date|Reference):/.test(s)))
     return d
-  })
 }
 
 const editable=['qty','unitPrice','lineTotal','taxBp']
