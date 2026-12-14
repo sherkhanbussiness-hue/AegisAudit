@@ -1,13 +1,36 @@
 import React from 'react'
 import {rupees} from '../../../server/engine/money.js'
-export default function FindingPanel({active:f,findings,select}) {
-  if(!f) return <section>No findings on this document.</section>
-  return <section>
-    {findings.map(a=><button key={a.id} aria-pressed={a===f} onClick={()=>select(a)}>{a.title}</button>)}
-    <h2>{f.amountAtRisk!==null && rupees(f.amountAtRisk)}</h2>
-    <h3>Where this was found</h3>
-    {f.evidence.map(e=><div key={e.doc+e.startLine}>{e.doc} line {e.startLine}<pre>{e.snippet}</pre></div>)}
-    <h3>Rule that fired</h3><p>{f.rule} — {f.reason}</p>
-    <h3>Suggested action</h3><p>{f.action}</p>
+const names={arithmetic:'Arithmetic',duplicate:'Duplicate invoices',tax:'Tax rate',price:'Price history',vendor:'Approved vendors',clause:'Contract clauses'}
+
+export function Severity({value,compact=false}){
+  const label=value[0].toUpperCase()+value.slice(1)
+  return <span title={label} className={'severity '+value}>
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      {value==='high'?<><circle cx="10" cy="10" r="9" fill="var(--pen)"/><path d="M10 5v6m0 2v2" stroke="white" strokeWidth="2"/></>:
+      value==='medium'?<><path d="M10 1L20 18H0Z" fill="var(--amber)"/><path d="M10 7v5m0 1v2" stroke="currentColor" strokeWidth="2"/></>:
+      <path d="M3 10h14" stroke="currentColor" strokeWidth="2"/>}
+    </svg>{!compact&&label}
+  </span>
+}
+
+export default function FindingPanel({active:f,findings,select,close,children}) {
+  const groups=new Map()
+  for(const e of f?.evidence||[]) groups.set(e.doc,[...(groups.get(e.doc)||[]),e])
+  return <section className="panel">
+    <button className="close" onClick={close}>Close</button>
+    {!f?<h2>No findings on this document.</h2>:<>
+      <div className="choices">{findings.map(a=>
+        <button key={a.id} aria-pressed={a===f} onClick={()=>select(a)}>{a.title}</button>)}</div>
+      <div className="impact"><Severity value={f.severity}/>{f.amountAtRisk!==null&&<b>{rupees(f.amountAtRisk)}</b>}</div>
+      <h3>Where this was found</h3>
+      {[...groups].map(([name,rows])=><div className="citation" key={name}>
+        <div>{name} line {rows[0].startLine}</div>
+        <pre>{rows[0].snippet}</pre>
+        {rows.slice(1).map(r=><div key={r.startLine}>Line {r.startLine} &nbsp; {r.snippet}</div>)}
+      </div>)}
+      <h3>Rule that fired</h3><p><b>{names[f.rule]}. </b>{f.reason}</p>
+      <h3>Suggested action</h3><p>{f.action}</p>
+    </>}
+    {children}
   </section>
 }
