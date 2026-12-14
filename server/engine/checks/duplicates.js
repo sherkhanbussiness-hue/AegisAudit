@@ -1,0 +1,22 @@
+import {cite} from '../extract.js'
+import {rupees} from '../money.js'
+
+export function run({invoices}) {
+  const sorted=[...invoices].sort((a,b)=>a.date.localeCompare(b.date))
+  const results=[]
+  for (const [i,d] of sorted.entries()) {
+    const days = a => (Date.parse(d.date)-Date.parse(a.date))/86400000
+    const earlier=sorted.slice(0,i).reverse()
+    const sameNumber=earlier.find(a=>a.number===d.number)
+    const match=sameNumber || earlier.find(a=>a.total===d.total && days(a)<=7 &&
+      a.vendor.trim().toLowerCase()===d.vendor.trim().toLowerCase())
+    if (!match) continue
+    const fields=sameNumber ? ['id'] : ['total','vendor','date']
+    results.push({rule:'duplicate',severity:'high',docId:d.id,title:'Possible duplicate',
+      reason:sameNumber ? 'Both invoices use number '+d.number+'.' :
+        d.vendor+' billed '+rupees(d.total)+' twice, '+days(match)+' days apart (within 7 days).',
+      amountAtRisk:d.total,evidence:[d,match].flatMap(a=>fields.map(k=>cite(a,a.positions[k]))),
+      action:'Compare both orders and confirm that a second payment is due.'})
+  }
+  return results
+}

@@ -1,0 +1,13 @@
+Invoice no: INV-2210
+Vendor: Karim Logistics
+Date: 2026-11-20
+Reference: DEMO-2210
+Currency: PKR
+
+Description           Qty       Unit        Line   Tax  Category
+----------------------------------------------------------------
+Local delivery          4    1500.00     6000.00    5%  service
+
+Subtotal: 6000.00
+Tax: 300.00
+Total: 6300.00

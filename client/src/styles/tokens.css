@@ -1,0 +1,5 @@
+:root {
+  --ink:#16181F; --ink-soft:#4B5060; --desk:#E8ECEF; --paper:#FFFFFF;
+  --teal:#0B6E75; --pen:#E5391B; --amber:#F2B705; --slate:#8A93A6; --cleared:#CFEFE0;
+  --sans:system-ui,sans-serif; --mono:ui-monospace,monospace;
+}

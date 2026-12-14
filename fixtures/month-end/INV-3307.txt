@@ -1,0 +1,13 @@
+Invoice no: INV-3307
+Vendor: Delta Printworks
+Date: 2026-11-22
+Reference: DEMO-3307
+Currency: PKR
+
+Description           Qty       Unit        Line   Tax  Category
+----------------------------------------------------------------
+A4 paper ream          20     620.00    12400.00   18%  goods
+
+Subtotal: 12400.00
+Tax: 2232.00
+Total: 14632.00

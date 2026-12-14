@@ -1,0 +1,13 @@
+Invoice no: INV-4410
+Vendor: Nova Digital Traders
+Date: 2026-11-25
+Reference: DEMO-4410
+Currency: PKR
+
+Description           Qty       Unit        Line   Tax  Category
+----------------------------------------------------------------
+Display adapter         4    3200.00    12800.00   18%  goods
+
+Subtotal: 12800.00
+Tax: 2304.00
+Total: 15104.00

@@ -1,0 +1,15 @@
+Invoice no: INV-1042
+Vendor: Zenith Office Supplies
+Date: 2026-11-18
+Reference: DEMO-1042
+Currency: PKR
+
+Description           Qty       Unit        Line   Tax  Category
+----------------------------------------------------------------
+A4 paper ream          12     450.00     5800.00   18%  goods
+Document wallet         8     250.00     2000.00   18%  goods
+Staples                 4     100.00      400.00   18%  goods
+
+Subtotal: 8200.00
+Tax: 1476.00
+Total: 9676.00

@@ -1,0 +1,14 @@
+Invoice no: INV-1038
+Vendor: Zenith Office Supplies
+Date: 2026-11-16
+Reference: DEMO-1038
+Currency: PKR
+
+Description           Qty       Unit        Line   Tax  Category
+----------------------------------------------------------------
+Desk organiser         10     900.00     9000.00   18%  goods
+Binder clips           20     150.00     3000.00   18%  goods
+
+Subtotal: 12000.00
+Tax: 2160.00
+Total: 14160.00

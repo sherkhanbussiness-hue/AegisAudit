@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 var(--sans)}
+header{display:flex;align-items:center;gap:16px;background:white;padding:16px 3%}
+header strong{font-size:25px;margin-right:24px}
+select,button{border-radius:64px;border:1px solid var(--slate);color:inherit;background:none;font:600 15px var(--sans);padding:8px 16px;cursor:pointer}
+.run,.risk{background:var(--teal);color:white;border:none}
+.run{padding:12px 24px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.intro{max-width:640px;margin:12vh auto;padding:24px}
+.layout{display:grid;grid-template-columns:16% minmax(0,1fr) 30%;gap:24px;margin:24px}
+h2{font-size:20px}h3{font-size:15px;margin-bottom:4px}
+nav button{border:0;border-radius:0;width:100%;display:flex;justify-content:space-between;padding:12px}
+nav button[aria-current=true]{background:white}
+article{background:white;border-radius:4px;overflow:auto;min-height:78vh}
+.page{width:72ch;margin:0 auto;padding:40px 0;font:15px/2.4 var(--mono)}
+.line{font:inherit;text-align:left;display:flex;white-space:pre;padding:0;border:0}
+.line small{width:5ch;text-align:center;color:var(--ink-soft)}
+.line span{position:relative}
+.line svg{position:absolute;inset:0 -1%;width:102%;height:100%;transform:rotate(-1deg);fill:none;stroke:var(--pen);stroke-width:3px}
+ellipse{vector-effect:non-scaling-stroke;stroke-dasharray:1;animation:draw .32s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}}
+.risk{border-radius:24px;padding:24px;margin-bottom:16px}
+.risk strong{display:block;font-size:4vw;font-weight:900}
+section{background:white;border-radius:16px;padding:24px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--desk);padding:8px;font-size:13px}
+p{margin:4px 0}
+@media(prefers-reduced-motion:reduce){ellipse{animation:none}}

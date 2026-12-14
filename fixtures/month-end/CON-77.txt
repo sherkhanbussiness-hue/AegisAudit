@@ -1,0 +1,13 @@
+Contract no: CON-77
+Vendor: Zenith Office Supplies
+Date: 2026-11-01
+Reference: DEMO-0077
+
+Supply agreement
+
+This agreement renews automatically for 12 months.
+Cancellation requires 90 days' written notice.
+Early termination incurs a penalty of 25% of the balance.
+The vendor may change prices on 7 days' notice.
+
+Deliveries must include an itemised invoice.
