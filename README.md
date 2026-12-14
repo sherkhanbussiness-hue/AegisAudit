@@ -2,6 +2,8 @@
 
 **Every flag comes with proof.** A web and offline invoice and contract reviewer for AWS × IEEE HACKDAY, NUTECH, 15 December 2026.
 
+[Open AegisAudit](https://aegisaudit.vercel.app/) · [Run the linked example](https://aegisaudit.vercel.app/?demo=linked) · [Check the live example API](https://aegisaudit.vercel.app/api/v2/reconcile)
+
 ![Invoice line 9, the arithmetic evidence and the batch total](docs/month-end.png)
 
 ## Problem
@@ -23,6 +25,28 @@ Choose **Try an invoice** and press **Audit test batch**. Two boxes at Rs 600 sh
 You can open up to eight fictional UTF-8 text documents in the [sample layout](fixtures/month-end). Use up to 6,000 characters, 64 lines and 300 characters per line. Each file receives a numbered label in selection order. Unsupported imports are rejected before replacing a review. The web app sends text to the audit API. The offline HTML processes it locally. Use fictional data only.
 
 Compare repeated bills side by side. **Next open** skips decided findings. **Export CSV** downloads every document with decisions and source references. Amounts are the original flagged amounts, including accepted items. Leave unpriced clauses blank when calculating totals.
+
+## Trace an invoice through four tools
+
+From the audit desk choose **Run linked example**. The four records create three text documents, an order with a delivery receipt and three simulated payment entries. Each finding cites its source. These are fictional records and demo rates.
+
+| Tool | What you can test | Export |
+|---|---|---|
+| Invoice maker | Enter a quantity and price. Use the simulation checkbox to print a different amount and see the arithmetic error. | Invoice TXT |
+| Service billing | Issue a monthly bill with an agreement. Check the rate, notice period and renewal language. | Bill and agreement TXT |
+| Receiving | Compare the requested item, price and quantity with accepted deliveries. Rejected units are excluded. | Order and receipt JSON |
+| Payments | Match entries by vendor and invoice. Only settled transactions count. | Payment ledger JSON |
+
+### A one-minute demonstration
+
+1. Open the [linked example](https://aegisaudit.vercel.app/?demo=linked). Five findings include three priced differences totalling **Rs 2,240**. The two agreement clauses have no price. The first finding shows 20 billed reams and 18 accepted. At Rs 480 each, the difference is Rs 960.
+2. Choose **Review queue**, edit **Receiving**, click **Add receipt** and check the two accepted units. Choose **Send and audit**. The finding clears and **Rs 1,280** remains.
+3. Edit **Payments** from the queue. Change TX-3 to **Reversed** and recheck. The Rs 500 overpayment clears, leaving **Rs 780** below the demo tax policy.
+4. Edit **Service billing**. Enter 18 for the demo tax rate and 30 for notice days. Clear **Renew automatically**, then recheck. The remaining three findings clear. The demo never moves money or sends email.
+
+Changes in the queue take effect on the next audit. The previous revision is available under **Preview sources**. Selecting **Save as new** after changing the identifier keeps both records. Rechecking starts a new set of decisions. Reloading clears the queue and drafts. The linked URL loads a fresh fictional example each time.
+
+Read the [integration notes](docs/linked-audit.md) for a reproducible API request, matching rules and limits.
 
 ## Setup
 
@@ -46,7 +70,7 @@ For the separately packaged offline demo with the built client and production de
 
 ## Portable demo and Vercel
 
-Run `npm run build:portable` after installation. The result, `portable/index.html`, also opens directly in a browser. This build includes the fictional samples, editable document validation, policy, history and the six shared checks. It runs the audit in the browser without calling Express. The CLI and saved-report API remain available in the original Node version. If the clipboard is blocked, copy the displayed draft manually.
+Run `npm run build:portable` after installation. The result, `portable/index.html`, also opens directly in a browser. This build includes the fictional samples, editable document validation, policy, history the six document checks, all four tools and both reconciliation checks. It runs the audit in the browser without calling Express. The CLI and saved-report API remain available in the original Node version. If the clipboard is blocked, copy the displayed draft manually.
 
 For the full web app, deploy **the project root** with `npx vercel --prod`, or import the branch containing these changes into Vercel. Leave the project root at the repository root. Keep build and output overrides off. The configuration runs the tests and Vite production build, serves `client/dist` and exposes the Express API through Node functions in `api/`. No environment variables or external database are needed. The standalone HTML is only the offline backup.
 
@@ -72,13 +96,13 @@ The headline adds each priced finding still under review, including disputed ite
 
 ## Technology and architecture
 
-One Node package runs Express, React, Vite and plain CSS. Express starts Vite as middleware in development. The production server serves the built client. The browser requests a sample by ID. The server extracts numbered lines and runs six deterministic checks over integer paisa and basis points. It returns the source text, findings and totals. Edits pass through validation and fresh extraction. After a five-second timeout or failure, the browser requests a labelled saved sample report. Edits never fall back to a different report. If the server is down, use the backup recording.
+One Node package runs Express, React, Vite and plain CSS. Express starts Vite as middleware in development. The production server serves the built client. The browser requests a sample by ID. The server extracts numbered lines and runs six deterministic document checks using integer paisa and basis points. The linked audit also compares order receipts and settled payments. It returns the source text, findings and totals. Edits pass through validation and fresh extraction. After a five-second timeout or failure, the browser requests a labelled saved sample report. Edits never fall back to a different report. When the service is unavailable, open the portable HTML. Linked and imported records never fall back to a sample.
 
 See [architecture](docs/aegis-architecture.md) and [policy](server/data/policy.json). Tax rates are **demo values**. Verify against official rates before real use. All vendors, references, invoices and contracts are fictional.
 
 ## Limits
 
-AegisAudit checks what rules can prove. It does not judge intent, and it does not replace an accountant. Only the bundled text layout and PKR are supported. Follow the fixtures for CLI input. Unsupported invoice rows raise a warning and exclude that document from checks. Phrase matching can miss paraphrases or context. Unknown price histories or tax categories produce no finding for that check. There is no PDF upload, OCR, AI inference, database or payment integration. The app does not save posted documents to disk.
+AegisAudit checks what rules can prove. It does not judge intent, and it does not replace an accountant. Only the bundled text layout and PKR are supported. Follow the fixtures for CLI input. Unsupported invoice rows raise a warning and exclude that document from checks. Phrase matching can miss paraphrases or context. Open **Check limits** for missing history, absent demo tax rates or conditional contract phrases that require manual review. There is no PDF upload, OCR, AI inference, database or payment integration. The app does not save posted documents to disk. The payment register simulates entries and never connects to a bank.
 
 ## Add a check
 
