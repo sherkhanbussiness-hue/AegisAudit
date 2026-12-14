@@ -88,7 +88,7 @@ Create one file in `server/engine/checks/` exporting `run(ctx)` and register it 
 
 ## License and acknowledgements
 
-[MIT](LICENSE), copyright 2026 {{TEAM_OR_NAME}}.
+[MIT](LICENSE), copyright 2026 Sher Khan and Abdul Ahad.
 
 - Express 5.2.1, React and React DOM 19.2.8, and Vite 7.3.6 are MIT licensed. Direct dependencies are version-pinned. Offline npm metadata came from cached package manifests.
 - Node.js and its built-in test runner power the server and tests. npm handles installation. Vite runs inside Express, so no separate process runner is needed.

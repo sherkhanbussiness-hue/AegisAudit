@@ -6,7 +6,7 @@
 4. **Problem and users** — Small businesses, clubs and NGOs can overlook repeated bills, invoice errors and costly contract terms during approval.
 5. **Solution** — Six deterministic checks produce source-linked findings. Reviewers choose which to dispute and can copy one draft per vendor. The app never sends anything.
 6. **Stack** — Node.js, Express, React, Vite, plain CSS and the Node test runner. Text fixtures, integer paisa, policy and history JSON. No hosted service.
-7. **License** — MIT, {{TEAM_OR_NAME}}.
+7. **License** — MIT, Sher Khan and Abdul Ahad.
 8. **Setup** — Install Node 22.12+ and run `npm install` followed by `npm run dev`. Open http://127.0.0.1:5173 and choose Month-end batch.
 9. **Demo** — [Walkthrough](aegis-demo.md). Backup recording — {{BACKUP_RECORDING_URL}}. The nine findings total Rs 33,244 of exposure, including a potential duplicate. The three-document clean batch returns zero.
 10. **AWS and Kiro** — Not used.
