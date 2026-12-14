@@ -1,10 +1,11 @@
 // Vite includes only fictional text fixtures and the two demo policy files.
 import {auditBatch} from '../../server/engine/core.js'
 import {extract} from '../../server/engine/extract.js'
-import {readDocuments} from '../../server/engine/validate.js'
+import {readDocuments,readTextBatch} from '../../server/engine/validate.js'
 import policy from '../../server/data/policy.json'
 import history from '../../server/data/history.json'
 
+export const offline=true
 const samples=import.meta.glob('../../fixtures/*/*.txt',{eager:true,query:'?raw',import:'default'})
 export async function previewBatch(batch){
   const entries=Object.entries(samples)
@@ -15,6 +16,7 @@ export async function previewBatch(batch){
   return entries.map(([name,text])=>extract(text,name))
 }
 export async function audit(request){
+  if(request.files) return auditBatch(readTextBatch(request.files),policy,history,'import')
   const batch=request.source?.slice(7)??'custom'
   const documents=request.documents?readDocuments(request.documents):await previewBatch(batch)
   return auditBatch(documents,policy,history,batch)

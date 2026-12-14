@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+portable/
+.env*
+docs/
+AGENTS.md
+*.log

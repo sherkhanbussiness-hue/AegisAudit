@@ -10,19 +10,40 @@ function string(s,max){
 function integer(n,max=99999999999){
   requireValid(Number.isSafeInteger(n) && n>=0 && n<=max)
 }
+function checkText(text){
+  string(text,6000)
+  requireValid(!/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffd]/.test(text))
+  const rows=text.replace(/\r\n?/g,'\n').split('\n')
+  requireValid(rows.length<=64 && rows.every(s=>s.length<=300))
+}
+
+// Synthetic file names avoid treating client input as a path. The array order
+// stays fixed when the reviewer edits two documents with the same number.
+export function readTextBatch(files){
+  requireValid(Array.isArray(files) && files.length>0 && files.length<=8)
+  return files.map((text,index)=>{
+    checkText(text)
+    const d=extract(text,'Document-'+(index+1)+'.txt')
+    string(d.id,80); string(d.vendor,120)
+    requireValid(!d.warnings.length)
+    if(d.type==='contract') requireValid(d.source.text.split('\n').some((s,i)=>
+      i>0 && s.trim() && !/^(Vendor|Date|Reference):/.test(s)))
+    return d
+  })
+}
+
 const editable=['qty','unitPrice','lineTotal','taxBp']
 export function readDocuments(input){
-  requireValid(Array.isArray(input) && input.length>0 && input.length<=32)
+  requireValid(Array.isArray(input) && input.length>0 && input.length<=8)
   const names=new Set()
   return input.map(d=>{
     const {doc,text}=d.source
-    string(doc,100);string(text,40000)
+    string(doc,100);checkText(text)
     requireValid(/^[\w-]+\.txt$/.test(doc) && !names.has(doc))
     names.add(doc)
-    requireValid(text.split('\n').every(s=>s.length<=300))
     const original=extract(text,doc)
-    string(d.id,80);string(d.vendor,120)
-    requireValid(d.id===original.id && d.vendor===original.vendor && d.type===original.type)
+    string(d.number??d.id,80);string(d.vendor,120)
+    requireValid((d.number??d.id)===original.id && d.vendor===original.vendor && d.type===original.type)
     if(d.type==='contract') return original
     requireValid(d.date===original.date && d.currency==='PKR' && d.currency===original.currency)
     for(const k of ['subtotal','taxTotal','total']){

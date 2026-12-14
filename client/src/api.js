@@ -1,5 +1,6 @@
+export const offline=false
 export async function previewBatch(batch) {
-  const response=await fetch('/api/samples/'+batch)
+  const response=await fetch('/api/samples/'+batch,{signal:AbortSignal.timeout(5000)})
   if (!response.ok) throw Error('Preview unavailable.')
   return response.json()
 }
