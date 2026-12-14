@@ -36,6 +36,7 @@ test('Four contract clauses cite the four matching lines',()=>{
 test('Month-end has six rule types and nine findings',()=>{
   assert.equal(new Set(report.findings.map(f=>f.rule)).size,6)
   assert.equal(report.summary.findings,9)
+  assert.deepEqual(auditFolder('fixtures/clean-batch').summary,{documents:3,findings:0,amountAtRisk:0,cleanDocuments:3})
   assert.equal(report.summary.amountAtRisk,3324400)
   assert.ok(report.documents.every(d=>!d.warnings.length))
 })

@@ -1,0 +1,136 @@
+{
+  "batch": "clean-batch",
+  "auditedAt": "2026-12-14T15:30:04.374Z",
+  "documents": [
+    {
+      "type": "invoice",
+      "id": "INV-7001",
+      "vendor": "Zenith Office Supplies",
+      "date": "2026-11-14",
+      "source": {
+        "doc": "INV-7001.txt",
+        "text": "Invoice no: INV-7001\nVendor: Zenith Office Supplies\nDate: 2026-11-14\nReference: DEMO-7001\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nArchive box             2     700.00     1400.00   18%  goods\n\nSubtotal: 1400.00\nTax: 252.00\nTotal: 1652.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 11,
+        "taxTotal": 12,
+        "total": 13
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 140000,
+      "taxTotal": 25200,
+      "total": 165200,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "Archive box",
+          "qty": 2,
+          "unitPrice": 70000,
+          "lineTotal": 140000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-7001.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        }
+      ],
+      "number": "INV-7001"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-7002",
+      "vendor": "Karim Logistics",
+      "date": "2026-11-18",
+      "source": {
+        "doc": "INV-7002.txt",
+        "text": "Invoice no: INV-7002\nVendor: Karim Logistics\nDate: 2026-11-18\nReference: DEMO-7002\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nLocal delivery          2    1500.00     3000.00   18%  service\n\nSubtotal: 3000.00\nTax: 540.00\nTotal: 3540.00"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 11,
+        "taxTotal": 12,
+        "total": 13
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 300000,
+      "taxTotal": 54000,
+      "total": 354000,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "Local delivery",
+          "qty": 2,
+          "unitPrice": 150000,
+          "lineTotal": 300000,
+          "taxBp": 1800,
+          "category": "service",
+          "source": {
+            "doc": "INV-7002.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        }
+      ],
+      "number": "INV-7002"
+    },
+    {
+      "type": "invoice",
+      "id": "INV-7003",
+      "vendor": "Delta Printworks",
+      "date": "2026-11-21",
+      "source": {
+        "doc": "INV-7003.txt",
+        "text": "Invoice no: INV-7003\nVendor: Delta Printworks\nDate: 2026-11-21\nReference: DEMO-7003\nCurrency: PKR\n\nDescription           Qty       Unit        Line   Tax  Category\n----------------------------------------------------------------\nA4 paper ream           3     480.00     1440.00   18%  goods\n\nSubtotal: 1440.00\nTax: 259.20\nTotal: 1699.20"
+      },
+      "positions": {
+        "id": 1,
+        "vendor": 2,
+        "date": 3,
+        "currency": 5,
+        "subtotal": 11,
+        "taxTotal": 12,
+        "total": 13
+      },
+      "warnings": [],
+      "currency": "PKR",
+      "subtotal": 144000,
+      "taxTotal": 25920,
+      "total": 169920,
+      "lines": [
+        {
+          "id": "l1",
+          "description": "A4 paper ream",
+          "qty": 3,
+          "unitPrice": 48000,
+          "lineTotal": 144000,
+          "taxBp": 1800,
+          "category": "goods",
+          "source": {
+            "doc": "INV-7003.txt",
+            "startLine": 9,
+            "endLine": 9
+          }
+        }
+      ],
+      "number": "INV-7003"
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "documents": 3,
+    "findings": 0,
+    "amountAtRisk": 0,
+    "cleanDocuments": 3
+  }
+}

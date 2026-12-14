@@ -1,0 +1,13 @@
+Invoice no: INV-7001
+Vendor: Zenith Office Supplies
+Date: 2026-11-14
+Reference: DEMO-7001
+Currency: PKR
+
+Description           Qty       Unit        Line   Tax  Category
+----------------------------------------------------------------
+Archive box             2     700.00     1400.00   18%  goods
+
+Subtotal: 1400.00
+Tax: 252.00
+Total: 1652.00

@@ -1,0 +1,13 @@
+Invoice no: INV-7002
+Vendor: Karim Logistics
+Date: 2026-11-18
+Reference: DEMO-7002
+Currency: PKR
+
+Description           Qty       Unit        Line   Tax  Category
+----------------------------------------------------------------
+Local delivery          2    1500.00     3000.00   18%  service
+
+Subtotal: 3000.00
+Tax: 540.00
+Total: 3540.00

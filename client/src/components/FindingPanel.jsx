@@ -13,14 +13,14 @@ export function Severity({value,compact=false}){
   </span>
 }
 
-export default function FindingPanel({active:f,findings,select,close,children}) {
+export default function FindingPanel({active:f,findings,select,close,children,decisions,doc}) {
   const groups=new Map()
   for(const e of f?.evidence||[]) groups.set(e.doc,[...(groups.get(e.doc)||[]),e])
   return <section className="panel">
     <button className="close" onClick={close}>Close</button>
-    {!f?<h2>No findings on this document.</h2>:<>
+    {doc.warnings.length?<p role="alert">Line {doc.warnings[0].line}. {doc.warnings[0].message}</p>:!f?<h2>No findings on this document.</h2>:<>
       <div className="choices">{findings.map(a=>
-        <button key={a.id} aria-pressed={a===f} onClick={()=>select(a)}>{a.title}</button>)}</div>
+        <button data-choice={decisions[a.id]} title={decisions[a.id]==='dispute'?'Disputed':decisions[a.id]==='fine'?"It's fine":a.title} key={a.id} aria-pressed={a===f} onClick={()=>select(a)}>{a.title}</button>)}</div>
       <div className="impact"><Severity value={f.severity}/>{f.amountAtRisk!==null&&<b>{rupees(f.amountAtRisk)}</b>}</div>
       <h3>Where this was found</h3>
       {[...groups].map(([name,rows])=><div className="citation" key={name}>

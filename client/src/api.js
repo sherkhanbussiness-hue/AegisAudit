@@ -1,5 +1,20 @@
-export async function audit(source) {
-  const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source})})
-  if (!r.ok) throw Error("Couldn't audit those documents. Check the files and try again, or choose a sample.")
-  return r.json()
+const message="Couldn't audit those documents. Check the files and try again, or choose a sample."
+export async function audit(request) {
+  const signal=AbortSignal.timeout(5000)
+  try {
+    const r=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal})
+    if (!r.ok) throw Error(message)
+    return await r.json()
+  }catch{
+    if(request.source){
+      try{
+        const id=request.source.slice(7)
+        const r=await fetch('/api/cache/'+id,{signal:AbortSignal.timeout(3000)})
+        if (r.ok) return {...await r.json(),notice:signal.aborted?
+          'Showing a saved report. The live audit took longer than 5 seconds.':
+          'Showing a saved report. The live audit failed.'}
+      }catch{}
+    }
+    throw Error(message)
+  }
 }

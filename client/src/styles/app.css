@@ -34,6 +34,7 @@ article{background:var(--paper);border-radius:4px;overflow:auto;min-height:calc(
 .total{border-top:2px solid;font-weight:bold}
 .line svg{position:absolute;inset:-5% -4%;width:108%;height:110%;fill:none;stroke:var(--pen);stroke-width:3px;pointer-events:none;overflow:visible}
 .line:has(.sum) svg{left:48%;width:56%}
+.line[aria-pressed=true] small{font-weight:bold;text-decoration:underline;text-decoration-thickness:2px}
 ellipse{vector-effect:non-scaling-stroke}
 .draw{stroke-dasharray:1;animation:draw .32s ease-out both}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -84,3 +85,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--desk);padding:1
   h1{font-size:20px;margin-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.review p,details p{font-size:13px;color:var(--ink-soft);margin:12px 0}
+.review select,.copy,textarea{display:block;width:100%;margin-top:8px}
+textarea,input{font:13px/1.45 var(--mono);border:1px solid var(--slate);padding:8px}
+.decisions{display:flex;gap:8px;margin-top:16px}
+.decisions button,.copy{text-align:center;flex:1}
+.decisions button:first-child[aria-pressed=true],.copy,[data-choice=dispute]{background:var(--ink);color:var(--paper)}
+.decisions button:last-child[aria-pressed=true],[data-choice=fine]{background:var(--cleared)}
+.choices [data-choice=dispute]{background:var(--amber);color:var(--ink)}
+details{border-top:1px solid var(--desk);margin-top:16px;padding:12px 0 0}
+summary,caption{font-weight:600;cursor:pointer}
+table{width:100%;margin:16px 0;text-align:left;font-size:13px}
+caption{text-align:left;margin-bottom:8px}
+th{width:40%}
+input{width:100%;text-align:right;min-width:0}
+.clean{padding:16px;background:var(--cleared);font-weight:600;margin-bottom:12px}
+.mobileReview{display:none}
+@media(max-width:899px){
+  .clean{order:-1;margin:0}
+  .mobileReview{display:block}
+  .panel .close{position:sticky;top:0;z-index:1}
+}

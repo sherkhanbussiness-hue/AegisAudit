@@ -31,6 +31,13 @@ export function extract(text, doc) {
   const taxTotal = field('Tax','taxTotal',parseMoney)
   const total = field('Total','total',parseMoney)
   const start = rows.findIndex(s=>/^Description\s+Qty\s+Unit\s+Line\s+Tax\s+Category\s*$/.test(s))
+  if (start<0 || !(positions.id<start+1 && positions.vendor<start+1 && positions.date<start+1 &&
+    positions.currency<start+1 && start+1<positions.subtotal && positions.subtotal<positions.taxTotal &&
+    positions.taxTotal<positions.total)) warn(1)
+  rows.forEach((s,i)=>{
+    if (!s.trim() || (i>=start && i<positions.subtotal-1)) return
+    if (!Object.values(positions).includes(i+1) && !/^Reference:\s+\S+/.test(s)) warn(i+1)
+  })
   if (start>=0) for (let i=start+1;i<positions.subtotal-1;i++) {
     const raw = rows[i].trim()
     if (!raw || /^-+$/.test(raw)) continue
