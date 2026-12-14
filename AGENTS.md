@@ -2,7 +2,7 @@
 
 Start here. This file is the entry point for any coding agent working on this repository. (It keeps the standard name `AGENTS.md` so agent tools find it. Every other spec file is prefixed `aegis-` and lives in `docs/`.)
 
-**Status:** specification only. No application code exists yet. Your job is to build what these documents describe, in the order they describe it. The master prompt is in `docs/aegis-master-prompt.md`.
+**Status:** Working local demo. See README.md for the shipped scope and docs/SUBMISSION_NOTES.md for the remaining participant details. The build plan and design record the original targets.
 
 ## What you are building
 

@@ -1,5 +1,7 @@
 # Architecture
 
+**Delivered scope.** The table and tree below describe the original target. The short build window cut PDF upload and P2. No /api/extract route ships. Development uses Vite middleware inside Express and the design's system font fallbacks. GET /api/samples/:id provides the unaudited preview. POST /api/audit accepts validated, source-backed documents and editable line values. Duplicate numbers receive distinct internal IDs. All seven named invoices and CON-77 are included. The actual month-end summary is eight documents, nine findings, two clean documents and 3,324,400 paisa.
+
 A single-package monolith. An Express server runs the audit engine. A React client renders the report. No database, no auth, no cloud, no AI service.
 
 ## Stack
@@ -45,7 +47,7 @@ aegisaudit/
       components/ BatchBar.jsx  DocumentPage.jsx  FindingPanel.jsx  RiskBlock.jsx  LineEditor.jsx
       styles/ tokens.css  app.css
   fixtures/
-    month-end/               six invoices and one contract with known problems
+    month-end/               seven invoices and one contract with known problems
     clean-batch/             three accurate invoices
   test/
     engine.test.js
@@ -113,7 +115,7 @@ All amounts are integers in minor units (paisa for PKR). `money.js` parses `"5,4
   "auditedAt": "2026-12-15T06:00:00.000Z",
   "documents": [],
   "findings": [],
-  "summary": { "documents": 7, "findings": 6, "amountAtRisk": 0, "cleanDocuments": 2 }
+  "summary": { "documents": 8, "findings": 9, "amountAtRisk": 3324400, "cleanDocuments": 2 }
 }
 ```
 
@@ -166,7 +168,7 @@ Errors return `{ "error": "plain-language message" }` with a 400 or 504 status.
 
 ## Fixtures
 
-`fixtures/month-end/` contains six invoices and one contract. All vendors are fictional. All reference numbers look like `DEMO-0001`. Each planted problem must be detected exactly once:
+`fixtures/month-end/` contains seven invoices and one contract. All vendors are fictional. All reference numbers look like `DEMO-0001`. Each planted problem must be detected exactly once:
 
 1. **arithmetic:** `INV-1042` (Zenith Office Supplies) charges 5,800.00 for 12 x 450.00.
 2. **duplicate:** `INV-1043` repeats `INV-1038`: same vendor, same total, three days apart.
