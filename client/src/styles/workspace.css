@@ -1,0 +1,152 @@
+/* Shared workspaces. Keep the paper, the hand-drawn mark and the amount in focus. */
+.mast,.workTabs,.workTabs button,.linkedNote,.workspaceTitle,.previewTitle,.formActions,.toggle{display:flex;align-items:center}
+.mast{background:white;gap:32px;padding:0 24px;border-bottom:1px solid var(--desk)}
+.mast strong{font-size:26px;letter-spacing:-.055em;font-weight:650}
+.workTabs{gap:20px;align-self:stretch}
+.workTabs button{flex:none;gap:7px;border:0;border-radius:0;border-bottom:3px solid transparent;font-size:15px;padding:19px 3px 16px;color:var(--ink-soft)}
+.workTabs button[aria-current]{border-color:var(--ink);color:var(--ink)}
+.workTabs button:focus-visible{outline-offset:-4px}
+.workTabs span{background:var(--desk);font:600 13px var(--mono);padding:3px 7px;border-radius:24px}
+.mode{margin-left:auto;color:var(--ink-soft);white-space:nowrap;font-size:13px}
+.batchBar{min-height:64px;padding:10px 24px}
+.batchBar select,.batchBar .run{height:40px}
+.layout{padding-top:16px}
+.sourceColumn article{min-height:calc(100vh - 168px);padding:24px 8px 40px;container-type:inline-size}
+.page{font-size:clamp(13px,2.18cqw,16px)}
+.line{min-height:36px}
+button:not(:disabled):hover{border-color:var(--ink)}
+button.run:not(:disabled):hover{background:#085d64}
+.intro{padding:28px 24px}
+.introActions{margin-top:24px;padding-top:20px;border-top:1px solid var(--desk)}
+.introActions p{margin:6px 0 12px}
+.introActions button{margin:4px 6px 0 0;font-size:15px}
+.solid{background:var(--ink);border-color:var(--ink);color:white;padding:10px 16px}
+.solid:disabled{background:var(--desk)}
+.breakdown{display:flex;gap:6px 16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.4);margin-top:12px;padding-top:12px;font:13px var(--sans)}
+.riskLine{font-weight:600}
+.caution{font-size:13px;margin-top:8px}
+.impact b small{font:13px var(--sans)}
+.sourceLink{font:inherit;padding:0;border:0;border-radius:0;text-decoration:underline}
+.linkedNote{background:var(--ink);color:white;min-height:44px;padding:6px 24px;gap:16px;font-size:13px}
+.linkedNote button{background:none;border-color:var(--slate);font-size:13px;margin-left:auto;white-space:nowrap}
+.linkedNote button:hover:not(:disabled){border-color:white}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:0 16px 16px;padding-bottom:16px;border-bottom:1px solid var(--slate)}
+.match{font-size:13px;overflow-wrap:anywhere}
+.match p{margin-top:6px;color:var(--ink-soft)}
+.match details{margin-top:4px;border:0;padding:0}
+.match [data-state]{display:inline-block;margin-left:8px;padding:1px 5px;color:var(--ink);background:var(--desk);text-transform:capitalize}
+.match [data-state=matched]{background:var(--cleared)}
+.match [data-state=review]{background:var(--amber)}
+.desk{max-width:1320px;padding:32px;margin:auto}
+.workspaceTitle,.previewTitle{justify-content:space-between;gap:16px}
+.workspaceTitle{margin-bottom:24px}
+.workspaceTitle h1{margin-bottom:6px}
+.workspaceTitle p,.editor p,.queueSheet p,.privacy{color:var(--ink-soft)}
+.workGrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start}
+.editor,.preview,.queueSheet{background:var(--paper);min-width:0;padding:28px;border-radius:16px}
+.preview{border-radius:4px;position:sticky;top:16px;overflow-wrap:anywhere}
+.editor fieldset{margin:0;padding:0;border:0;min-width:0}
+.formGrid,.subrow{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.amounts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{font:600 13px var(--sans);display:block;min-width:0}
+.field input,.field select{background:white;border:1px solid var(--slate);border-radius:6px;margin-top:6px;text-align:left;height:43px;padding:8px 10px;font:15px var(--sans);color:var(--ink);width:100%;min-width:0}
+.editor h2{margin:24px 0 14px;border-top:1px solid var(--desk);padding-top:18px}
+.editor .field+.amounts{margin-top:16px}
+.editor p{font-size:15px;margin:12px 0}
+.subrow{grid-template-columns:1fr 1.4fr 1fr 1fr auto;margin-bottom:16px;gap:8px}
+.subrow button{border-radius:6px;height:43px;padding:8px 10px;font-size:16px}
+.toggle{gap:10px;cursor:pointer;min-height:43px;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.toggle input{width:18px;height:18px;accent-color:var(--ink);margin:0;flex:none;cursor:pointer}
+.toggle svg{flex:none}
+.simulation{margin:16px 0 0}
+.formActions{flex-wrap:wrap;gap:8px}
+.editor>.formActions,.queueSheet>.formActions{margin-top:20px}
+.desk .privacy{font-size:13px;margin:16px 0 0}
+.problem{background:var(--amber);padding:12px;color:var(--ink)!important}
+.prefill{margin-bottom:16px;padding:12px;background:var(--desk)}
+.preview dl{margin:16px 0 24px}
+.preview dl div{display:flex;gap:12px;justify-content:space-between;align-items:baseline;padding:10px 0;font-size:15px}
+.preview dl div:last-child{border-top:2px solid var(--ink);font-weight:600}
+.preview dd{margin:0;font:600 16px var(--mono)}
+.preview dl div:last-child dd{font-size:25px;letter-spacing:-.03em}
+.previewTitle{margin-top:16px}
+.previewTitle button,.queueRow button{font-size:13px}
+.desk pre{font:13px/1.55 var(--mono);padding:16px;white-space:pre;overflow:auto;max-height:320px;margin-top:10px}
+.summaryLine{margin-bottom:16px;font-size:15px}
+.queueRow{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;align-items:center;gap:6px 16px;border-top:1px solid var(--slate);padding:16px 0;overflow-wrap:anywhere}
+.queueRow b{font:600 15px var(--mono)}
+.queueRow small{display:block;font-size:13px;color:var(--ink-soft);margin-top:3px}
+.queueRow details{grid-column:1/-1;min-width:0;border:0;padding:0;font-size:13px;margin:4px 0 0}
+.queueRow details summary{color:var(--ink-soft)}
+.queueRow pre{margin-bottom:12px}
+.queueSheet>p{margin-top:8px}
+@media(max-width:1220px){
+  .mode{display:none}
+  .mast{gap:24px}
+  .workTabs{gap:14px}
+  .workTabs button{font-size:13px}
+  .desk{padding:24px}
+  .workGrid{gap:16px}
+  .editor,.preview,.queueSheet{padding:20px}
+  .subrow{grid-template-columns:1fr 1.2fr .9fr 1fr auto}
+  .subrow input,.subrow select{padding:6px}
+}
+@media(max-width:1060px){
+  .mast{gap:12px;padding:0 16px}
+  .workTabs{gap:10px}
+  .subrow{grid-template-columns:1fr 1fr auto}
+  .subrow button{grid-column:3;grid-row:1}
+  .subrow .field:nth-child(3){grid-column:1}
+}
+@media(max-width:960px){
+  .mast{flex-wrap:wrap;padding:12px 16px 0;gap:4px 16px}
+  .mode{display:block;order:1}
+  .workTabs{order:2;width:100%;justify-content:space-between}
+  .workTabs button{padding:10px 0}
+  .batchBar{padding:10px 16px}
+  .workGrid{grid-template-columns:1fr}
+  .preview{position:static}
+  .queueRow{grid-template-columns:1fr 1fr}
+  .workspaceTitle button{flex-shrink:0}
+}
+@media(max-width:899px){
+  .sourceColumn article{min-height:0;padding:12px 4px 24px}
+  .intro{padding:16px}
+  .introActions{padding-top:12px;margin-top:12px}
+  .introActions h2{font-size:16px}
+  .introActions p{font-size:13px;margin:4px 0}
+  .intro .hint{margin-top:12px;padding-top:8px}
+  .linkedNote{flex-wrap:wrap;gap:8px;padding:12px 16px}
+  .linkedNote span{order:3;width:100%}
+  .open .panel{z-index:4}
+}
+@media(max-width:760px){
+  .workTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}
+  .workTabs button{padding:9px 2px;gap:5px;letter-spacing:-.02em;white-space:nowrap;justify-content:center}
+  .workTabs button[aria-current]{background:var(--desk)}
+  .workTabs svg{width:16px}
+  .desk{padding:16px}
+  .workspaceTitle{align-items:start;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+  .workspaceTitle h1{font-size:25px}
+  .workspaceTitle p{font-size:15px}
+  .queueRow{gap:12px}
+  .queueRow .formActions{grid-column:1/-1}
+}
+@media(max-width:540px){
+  .desk{padding:12px}
+  .editor,.preview,.queueSheet{padding:16px}
+  .amounts{grid-template-columns:1fr 1fr}
+  .formGrid{gap:12px}
+  .field input,.field select{font-size:16px}
+  .desk .formActions button{font-size:13px;padding:8px 12px}
+  .links{margin:0 8px 12px}
+  .mast{padding:8px 10px 0}
+  .batchBar{padding:10px 12px}
+  .introActions button{font-size:13px;padding:8px 12px}
+}
+@media(max-width:410px){
+  .workTabs button{gap:2px}
+  .workTabs button:nth-child(2) svg,.workTabs button:nth-child(3) svg{display:none}
+  .queueRow{grid-template-columns:1fr}
+  .queueRow .toggle{min-height:30px}
+}

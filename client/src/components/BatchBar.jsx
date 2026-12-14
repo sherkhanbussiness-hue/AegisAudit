@@ -2,11 +2,11 @@ import React from 'react'
 export default function BatchBar({batch,change,run,busy,trial,report,decisions,next,offline,download}) {
   const reviewed=report?.findings.filter(f=>decisions[f.id]).length
   const count=report?.findings.length
-  return <header>
-    <strong>AegisAudit</strong>
+  return <header className="batchBar">
     <select aria-label="Batch" value={batch} onChange={e=>change(e.target.value)} disabled={busy}>
       <option value="month-end">Month-end batch</option>
       <option value="clean-batch">Clean batch</option>
+      {batch==='workspace'&&<option value="workspace">Linked records</option>}
       {batch==='import'&&<option value="import">Test batch</option>}
     </select>
     <button className="run" disabled={busy} onClick={run}>{busy?'Checking...':'Run audit'}</button>

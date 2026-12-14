@@ -21,7 +21,7 @@ function DuplicatePair({documents,groups}){
       <b>{d.id}</b><span>{d.date}</span><b>{rupees(d.total)}</b></div>)}</div>
 }
 
-export default function FindingPanel({documents,active:f,findings,select,close,children,decisions,doc}) {
+export default function FindingPanel({documents,active:f,findings,select,close,children,decisions,doc,open}) {
   const groups=new Map()
   for(const e of f?.evidence||[]) groups.set(e.doc,[...(groups.get(e.doc)||[]),e])
   return <section className="panel">
@@ -29,11 +29,13 @@ export default function FindingPanel({documents,active:f,findings,select,close,c
     {doc.warnings.length?<p role="alert">Line {doc.warnings[0].line}. {doc.warnings[0].message}</p>:!f?<h2>No findings on this document.</h2>:<>
       <div className="choices">{findings.map(a=>
         <button data-choice={decisions[a.id]} title={decisions[a.id]==='dispute'?'Disputed':decisions[a.id]==='fine'?"It's fine":a.title} key={a.id} aria-pressed={a===f} onClick={()=>select(a)}>{a.title}</button>)}</div>
-      <div className="impact"><Severity value={f.severity}/>{f.amountAtRisk!==null&&<b>{rupees(f.amountAtRisk)}</b>}</div>
+      <div className="impact"><Severity value={f.severity}/>{f.amountAtRisk!==null&&<b>{rupees(f.amountAtRisk)}{f.direction&&<small> {f.direction} policy</small>}</b>}</div>
       {f.rule==='duplicate'&&<DuplicatePair documents={documents} groups={groups}/>}
       <h3>Where this was found</h3>
       {[...groups].map(([name,rows])=><div className="citation" key={name}>
-        <div>{name} line {rows[0].startLine}</div>
+        {documents.some(d=>d.source.doc===name&&d!==doc)?
+          <button className="sourceLink" onClick={()=>open(documents.find(d=>d.source.doc===name).id)}>{name} line {rows[0].startLine}</button>:
+          <div>{name} line {rows[0].startLine}</div>}
         <pre>{rows[0].snippet}</pre>
         {rows.slice(1).map(r=><div key={r.startLine}>Line {r.startLine} &nbsp; {r.snippet}</div>)}
       </div>)}
@@ -41,5 +43,7 @@ export default function FindingPanel({documents,active:f,findings,select,close,c
       <h3>Suggested action</h3><p>{f.action}</p>
     </>}
     {children}
+    {doc.coverage?.length>0&&<details><summary>Check limits ({doc.coverage.length})</summary>
+      {doc.coverage.map((note,i)=><p key={i}>{note}</p>)}</details>}
   </section>
 }

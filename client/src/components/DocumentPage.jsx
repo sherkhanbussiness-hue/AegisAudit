@@ -11,8 +11,17 @@ function Row({text,doc,n}){
   if(/^-+$/.test(text)) return <span className="rule"/>
   return text
 }
-export default function DocumentPage({doc,findings,select,active,animate}) {
-  return <article aria-label={doc.id}><div className="page">
+export default function DocumentPage({doc,findings,select,active,animate,links}) {
+  return <article aria-label={doc.id}>
+    {links?.length>0&&<div className="links">{links.map((l,i)=>
+      <div className="match" key={i}>
+        <b>{l.kind} / {l.id}</b><span data-state={l.status}>{l.status==='unchecked'?'Needs evidence':l.status}</span>
+        <p>{l.message}</p>
+        <details><summary>View records</summary>
+          {l.evidence.map((e,j)=><p key={j}>{e.doc} line {e.startLine} — {e.snippet}</p>)}
+        </details>
+      </div>)}</div>}
+    <div className="page">
     {doc.source.text.split('\n').map((text,i)=>{
       const idx=active?.evidence[0].startLine===i+1 && findings.includes(active)
         ? findings.indexOf(active) : findings.findIndex(x=>x.evidence[0].startLine===i+1)
