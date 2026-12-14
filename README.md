@@ -1,6 +1,6 @@
 # AegisAudit
 
-**Every flag comes with proof.** An offline invoice and contract reviewer for AWS × IEEE HACKDAY, NUTECH, 15 December 2026.
+**Every flag comes with proof.** A web and offline invoice and contract reviewer for AWS × IEEE HACKDAY, NUTECH, 15 December 2026.
 
 ![Invoice line 9, the arithmetic evidence and the batch total](docs/month-end.png)
 
@@ -14,7 +14,15 @@ Choose **Month-end batch** and press **Run audit**. Select a document and click 
 
 Only **Copy dispute email** creates a draft. If multiple vendors have disputes, select one vendor at a time. Review the text before using it. If clipboard access fails, select the displayed draft manually. The app has no send function. Decisions live in browser memory and reset on a new audit, batch change, edit or refresh.
 
-Use **Edit line items** to correct quantity, unit price, line total or tax rate on a reviewer copy. **Save and recheck** rebuilds the evidence and reruns all checks against unchanged printed totals. **Run audit** restores the bundled originals. On small screens, scroll wide lines inside the paper and tap a marked row or **Review document**.
+Use **Edit line items** to correct quantity, unit price, line total or tax rate on a reviewer copy. **Save and recheck** rebuilds the evidence and reruns all checks against unchanged printed totals. **Run audit** restores the original batch. On small screens, scroll wide lines inside the paper and tap a marked row or **Review document**.
+
+### Try a fresh example
+
+Choose **Try an invoice** and press **Audit test batch**. Two boxes at Rs 600 should cost Rs 1,200. The example bills Rs 1,400. Open **Edit test batch**, change the unit price to 700.00, and run it again. The Rs 200 flag disappears. The server also checks the printed tax against the sum of line taxes rounded to the nearest paisa.
+
+You can open up to eight fictional UTF-8 text documents in the [sample layout](fixtures/month-end). Use up to 6,000 characters, 64 lines and 300 characters per line. Each file receives a numbered label in selection order. Unsupported imports are rejected before replacing a review. The web app sends text to the audit API. The offline HTML processes it locally. Use fictional data only.
+
+Compare repeated bills side by side. **Next open** skips decided findings. **Export CSV** downloads every document with decisions and source references. Amounts are the original flagged amounts, including accepted items. Leave unpriced clauses blank when calculating totals.
 
 ## Setup
 
@@ -31,7 +39,7 @@ For the separately packaged offline demo with the built client and production de
 
 | Command | Purpose |
 |---|---|
-| `npm test` | Run seven targeted tests using Node's built-in runner |
+| `npm test` | Run the engine, API and CSV tests using Node's built-in runner |
 | `npm run cache` | Regenerate both saved reports after editing policy, samples or checks |
 | `npm run build` then `npm start` | Build and serve the production client on the same port |
 | `node server/engine/audit.js fixtures/month-end` | Print a local folder's text audit as JSON |
@@ -40,13 +48,13 @@ For the separately packaged offline demo with the built client and production de
 
 Run `npm run build:portable` after installation. The result, `portable/index.html`, also opens directly in a browser. This build includes the fictional samples, editable document validation, policy, history and the six shared checks. It runs the audit in the browser without calling Express. The CLI and saved-report API remain available in the original Node version. If the clipboard is blocked, copy the displayed draft manually.
 
-For a one-time deployment, sign in at [Vercel Drop](https://vercel.com/drop), upload the portable folder or a ZIP containing index.html at its root, name the project and select Deploy. Use only fictional demo data. For a Git-connected deployment, import the project root, use the included vercel.json and leave build and output overrides off. The portable output directory is dedicated to the public website. Never place private files there.
+For the full web app, deploy **the project root** with `npx vercel --prod`, or import the branch containing these changes into Vercel. Leave the project root at the repository root. Keep build and output overrides off. The configuration runs the tests and Vite production build, serves `client/dist` and exposes the Express API through Node functions in `api/`. No environment variables or external database are needed. The standalone HTML is only the offline backup.
 
-Verify the public URL in a private browser window. Month-end should produce nine findings with Rs 33,244. Clean batch should produce zero. Keep a local copy for offline presentation. Publishing a site does not publish the required source repository.
+Check `/api/health` for JSON with status `ok`. Open the public URL in a private window, run both batches and verify **Server audit** appears. Month-end should produce nine findings with Rs 33,244 and the clean batch should produce zero. Try the fresh example to confirm the server accepts new documents. Saved reports are clearly labeled and only available for the bundled batches.
 
 ## Demo
 
-The [three-minute walkthrough](docs/aegis-demo.md) starts with seven invoices and one contract. The clean sample has three invoices and zero findings. Backup recording link — {{BACKUP_RECORDING_URL}}.
+The [three-minute walkthrough](docs/aegis-demo.md) starts with seven invoices and one contract. The clean sample has three invoices and zero findings.
 
 | Document | Proof | Amount for review |
 |---|---|---:|
@@ -70,7 +78,7 @@ See [architecture](docs/aegis-architecture.md) and [policy](server/data/policy.j
 
 ## Limits
 
-AegisAudit checks what rules can prove. It does not judge intent, and it does not replace an accountant. Only the bundled text layout and PKR are supported. Follow the fixtures for CLI input. Unsupported invoice rows raise a warning and exclude that document from checks. Phrase matching can miss paraphrases or context. Unknown price histories or tax categories produce no finding for that check. There is no PDF upload, OCR, AI inference, remote storage or payment integration.
+AegisAudit checks what rules can prove. It does not judge intent, and it does not replace an accountant. Only the bundled text layout and PKR are supported. Follow the fixtures for CLI input. Unsupported invoice rows raise a warning and exclude that document from checks. Phrase matching can miss paraphrases or context. Unknown price histories or tax categories produce no finding for that check. There is no PDF upload, OCR, AI inference, database or payment integration. The app does not save posted documents to disk.
 
 ## Add a check
 
@@ -78,13 +86,7 @@ Create one file in `server/engine/checks/` exporting `run(ctx)` and register it 
 
 ## Team contributions
 
-| Member | Verified contribution |
-|---|---|
-| {{NAME_1}} | {{CONTRIBUTION_1}} |
-| {{NAME_2}} | {{CONTRIBUTION_2}} |
-| {{NAME_3}} | {{CONTRIBUTION_3}} |
-
-**AI-assisted development.** OpenAI Codex generated the implementation from the supplied project specifications, including extraction, checks, fixtures, review UI, tests, documentation and the automated demo walkthrough. The local commits are attributed to Codex. Human contributions remain for the participants to document accurately. Kiro and AWS were not used. The running app makes no AI calls.
+**AI-assisted development.** OpenAI Codex generated the implementation from the supplied project specifications, including extraction, checks, fixtures, review UI, tests, documentation and the automated demo walkthrough. See the commit history for attribution. The participants should identify their individual contributions in the submission. Kiro and AWS were not used. The running app makes no AI calls.
 
 ## License and acknowledgements
 

@@ -1,6 +1,8 @@
 # Architecture
 
-**Delivered scope.** The table and tree below describe the original target. The short build window cut PDF upload and P2. No /api/extract route ships. Development uses Vite middleware inside Express and the design's system font fallbacks. GET /api/samples/:id provides the unaudited preview. POST /api/audit accepts validated, source-backed documents and editable line values. Duplicate numbers receive distinct internal IDs. All seven named invoices and CON-77 are included. The actual month-end summary is eight documents, nine findings, two clean documents and 3,324,400 paisa.
+**Current web build.** Vite serves the client from `client/dist` in production. The local server and the five Node function entry points in `api/` share `server/app.js`. GET /api/health returns a service status. POST /api/audit also accepts a JSON object with a single `files` key containing one to eight fictional text strings. The parser validates the batch before scoring it. A failed import never falls back to a saved report. The tax check also reconciles printed tax with line rates. The offline build uses the same validation and checks. The review screen exports decisions and source lines as CSV.
+
+**Original scope.** The table and tree below describe the original target. The short build window cut PDF upload and P2. No /api/extract route ships. Development uses Vite middleware inside Express and the design's system font fallbacks. GET /api/samples/:id provides the unaudited preview. POST /api/audit accepts validated, source-backed documents and editable line values. Duplicate numbers receive distinct internal IDs. All seven named invoices and CON-77 are included. The actual month-end summary is eight documents, nine findings, two clean documents and 3,324,400 paisa.
 
 A single-package monolith. An Express server runs the audit engine. A React client renders the report. No database, no auth, no cloud, no AI service.
 
