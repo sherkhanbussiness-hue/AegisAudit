@@ -13,7 +13,15 @@ export function Severity({value,compact=false}){
   </span>
 }
 
-export default function FindingPanel({active:f,findings,select,close,children,decisions,doc}) {
+function DuplicatePair({documents,groups}){
+  const pair=[...groups.keys()].map(name=>documents.find(d=>d.source.doc===name)).reverse()
+  if(pair.length!==2||pair.some(d=>!d))return null
+  return <div className="pair">{pair.map((d,i)=>
+    <div key={d.id}><small>{i?'Current bill':'Earlier bill'}</small>
+      <b>{d.id}</b><span>{d.date}</span><b>{rupees(d.total)}</b></div>)}</div>
+}
+
+export default function FindingPanel({documents,active:f,findings,select,close,children,decisions,doc}) {
   const groups=new Map()
   for(const e of f?.evidence||[]) groups.set(e.doc,[...(groups.get(e.doc)||[]),e])
   return <section className="panel">
@@ -22,6 +30,7 @@ export default function FindingPanel({active:f,findings,select,close,children,de
       <div className="choices">{findings.map(a=>
         <button data-choice={decisions[a.id]} title={decisions[a.id]==='dispute'?'Disputed':decisions[a.id]==='fine'?"It's fine":a.title} key={a.id} aria-pressed={a===f} onClick={()=>select(a)}>{a.title}</button>)}</div>
       <div className="impact"><Severity value={f.severity}/>{f.amountAtRisk!==null&&<b>{rupees(f.amountAtRisk)}</b>}</div>
+      {f.rule==='duplicate'&&<DuplicatePair documents={documents} groups={groups}/>}
       <h3>Where this was found</h3>
       {[...groups].map(([name,rows])=><div className="citation" key={name}>
         <div>{name} line {rows[0].startLine}</div>

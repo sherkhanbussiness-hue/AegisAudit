@@ -14,7 +14,8 @@ function Row({text,doc,n}){
 export default function DocumentPage({doc,findings,select,active,animate}) {
   return <article aria-label={doc.id}><div className="page">
     {doc.source.text.split('\n').map((text,i)=>{
-      const idx=findings.findIndex(x=>x.evidence[0].startLine===i+1)
+      const idx=active?.evidence[0].startLine===i+1 && findings.includes(active)
+        ? findings.indexOf(active) : findings.findIndex(x=>x.evidence[0].startLine===i+1)
       const f=findings[idx], Tag=f?'button':'div'
       return <Tag key={i} className="line" aria-pressed={f?active===f:undefined}
         aria-label={f?'Line '+(i+1)+', '+f.title:undefined} onClick={f?()=>select(f):undefined}>
