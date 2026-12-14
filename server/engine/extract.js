@@ -24,6 +24,11 @@ export function extract(text, doc) {
   if (date && (!/^\d{4}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
       new Date(date).toISOString().slice(0,10) !== date)) warn(positions.date)
   const result = {type, id:id || doc, vendor, date, source, positions, warnings}
+  // Optional headers carry the matching keys as visible, citable source lines.
+  for(const [label,key] of [['Reference','reference'],['Item code','sku'],['Unit','unit'],['Period','period']]){
+    if(rows.some(row=>row.startsWith(label+':')))result[key]=field(label,key)
+  }
+  if(result.period&&!/^\d{4}-(0[1-9]|1[012])$/.test(result.period))warn(positions.period)
   if (type==='contract') return result
   const currency = field('Currency','currency')
   if (currency && currency!=='PKR') warn(positions.currency)

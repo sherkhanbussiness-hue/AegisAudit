@@ -1,4 +1,12 @@
 export const offline=false
+
+export async function reconcileBatch(input){
+  const response=await fetch('/api/v2/reconcile',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(input),signal:AbortSignal.timeout(10000)})
+  const data=await response.json()
+  if(!response.ok)throw Error(data.error||'Check the audit queue.')
+  return data
+}
 export async function previewBatch(batch) {
   const response=await fetch('/api/samples/'+batch,{signal:AbortSignal.timeout(5000)})
   if (!response.ok) throw Error('Preview unavailable.')

@@ -47,7 +47,8 @@ test('Two copies of the same number retain individual evidence after a reviewer 
   const {findings}=await (await post({documents})).json()
   assert.equal(findings[0].amountAtRisk,70000)
   assert.equal(findings[0].docId,'INV-7001 (2)')
-  assert.deepEqual(findings[1].evidence.map(e=>e.doc),['Document-2.txt','Document-1.txt'])
+  assert.deepEqual([...new Set(findings[1].evidence.map(e=>e.doc))],['Document-2.txt','Document-1.txt'])
+  assert.equal(findings[1].evidence.length,4)
 })
 test('Reject malformed, oversized, ambiguous and unsupported input without echoing text',async()=>{
   for(const input of [{files:['no invoice']},{files:[]},{files:Array(9).fill(invoice)},

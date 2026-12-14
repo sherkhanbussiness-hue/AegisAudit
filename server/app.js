@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import express from 'express'
 import {fileURLToPath} from 'node:url'
+import {reconcile,InvalidRecord} from './engine/reconcile.js'
 import {extract} from './engine/extract.js'
 import {readDocuments,readTextBatch} from './engine/validate.js'
 import {auditBatch,auditFolder} from './engine/audit.js'
@@ -41,6 +42,15 @@ app.post('/api/audit',express.json({limit:'256kb',inflate:false}),(req,res)=>{
     return res.status(400).json({error:'Check the document layout, size and values.'})
   }
   res.json(auditBatch(documents,undefined,undefined,input.files?'import':'custom'))
+})
+app.post('/api/v2/reconcile',express.json({limit:'256kb',inflate:false}),(req,res)=>{
+  if(!req.is('application/json'))return res.status(415).json({error:'Use a JSON request.'})
+  try{
+    res.json(reconcile(req.body,docs=>auditBatch(docs,undefined,undefined,'workspace')))
+  }catch(err){
+    if(err instanceof InvalidRecord)return res.status(400).json({error:err.message})
+    throw err
+  }
 })
 app.use('/api',(_,res)=>res.status(404).json({error:'Unknown audit request.'}))
 app.use((err,req,res,next)=>{

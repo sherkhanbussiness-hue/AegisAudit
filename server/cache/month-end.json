@@ -1,6 +1,6 @@
 {
   "batch": "month-end",
-  "auditedAt": "2026-12-14T15:30:04.367Z",
+  "auditedAt": "2026-12-14T19:00:39.796Z",
   "documents": [
     {
       "type": "invoice",
@@ -15,12 +15,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 12,
         "taxTotal": 13,
         "total": 14
       },
       "warnings": [],
+      "reference": "DEMO-1038",
       "currency": "PKR",
       "subtotal": 1200000,
       "taxTotal": 216000,
@@ -55,7 +57,11 @@
           }
         }
       ],
-      "number": "INV-1038"
+      "number": "INV-1038",
+      "coverage": [
+        "Line 9 · No matching price history for Desk organiser.",
+        "Line 10 · No matching price history for Binder clips."
+      ]
     },
     {
       "type": "invoice",
@@ -70,12 +76,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 13,
         "taxTotal": 14,
         "total": 15
       },
       "warnings": [],
+      "reference": "DEMO-1042",
       "currency": "PKR",
       "subtotal": 820000,
       "taxTotal": 147600,
@@ -124,7 +132,12 @@
           }
         }
       ],
-      "number": "INV-1042"
+      "number": "INV-1042",
+      "coverage": [
+        "Line 9 · No matching price history for A4 paper ream.",
+        "Line 10 · No matching price history for Document wallet.",
+        "Line 11 · No matching price history for Staples."
+      ]
     },
     {
       "type": "invoice",
@@ -139,12 +152,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 12,
         "taxTotal": 13,
         "total": 14
       },
       "warnings": [],
+      "reference": "DEMO-1043",
       "currency": "PKR",
       "subtotal": 1200000,
       "taxTotal": 216000,
@@ -179,7 +194,11 @@
           }
         }
       ],
-      "number": "INV-1043"
+      "number": "INV-1043",
+      "coverage": [
+        "Line 9 · No matching price history for Desk organiser.",
+        "Line 10 · No matching price history for Binder clips."
+      ]
     },
     {
       "type": "invoice",
@@ -194,12 +213,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 11,
         "taxTotal": 12,
         "total": 13
       },
       "warnings": [],
+      "reference": "DEMO-2210",
       "currency": "PKR",
       "subtotal": 600000,
       "taxTotal": 30000,
@@ -220,7 +241,10 @@
           }
         }
       ],
-      "number": "INV-2210"
+      "number": "INV-2210",
+      "coverage": [
+        "Line 9 · No matching price history for Local delivery."
+      ]
     },
     {
       "type": "invoice",
@@ -235,12 +259,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 11,
         "taxTotal": 12,
         "total": 13
       },
       "warnings": [],
+      "reference": "DEMO-3307",
       "currency": "PKR",
       "subtotal": 1240000,
       "taxTotal": 223200,
@@ -261,7 +287,8 @@
           }
         }
       ],
-      "number": "INV-3307"
+      "number": "INV-3307",
+      "coverage": []
     },
     {
       "type": "invoice",
@@ -276,12 +303,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 11,
         "taxTotal": 12,
         "total": 13
       },
       "warnings": [],
+      "reference": "DEMO-4410",
       "currency": "PKR",
       "subtotal": 1280000,
       "taxTotal": 230400,
@@ -302,7 +331,10 @@
           }
         }
       ],
-      "number": "INV-4410"
+      "number": "INV-4410",
+      "coverage": [
+        "Line 9 · No matching price history for Display adapter."
+      ]
     },
     {
       "type": "invoice",
@@ -317,12 +349,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 11,
         "taxTotal": 12,
         "total": 13
       },
       "warnings": [],
+      "reference": "DEMO-5001",
       "currency": "PKR",
       "subtotal": 420000,
       "taxTotal": 75600,
@@ -343,7 +377,10 @@
           }
         }
       ],
-      "number": "INV-5001"
+      "number": "INV-5001",
+      "coverage": [
+        "Line 9 · No matching price history for Archive box."
+      ]
     },
     {
       "type": "contract",
@@ -357,10 +394,13 @@
       "positions": {
         "id": 1,
         "vendor": 2,
-        "date": 3
+        "date": 3,
+        "reference": 4
       },
       "warnings": [],
-      "number": "CON-77"
+      "reference": "DEMO-0077",
+      "number": "CON-77",
+      "coverage": []
     }
   ],
   "findings": [
@@ -435,6 +475,7 @@
       "severity": "medium",
       "title": "Tax rate mismatch",
       "docId": "INV-2210",
+      "direction": "below",
       "amountAtRisk": 78000,
       "evidence": [
         {

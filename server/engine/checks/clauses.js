@@ -14,10 +14,14 @@ const rules=[
   [/\b(?:uncapped|unlimited) liability\b/i,
     'Uncapped liability','Request a limit on liability.']
 ]
+const conditional=/\b(no|not|never|without|unless|except|waived|if)\b/i
+export function skippedClause(line){
+  return conditional.test(line) && rules.some(([pattern])=>pattern.test(line))
+}
 export function run({contracts}) {
   const findings=[]
   for (const d of contracts) d.source.text.split('\n').forEach((line,i)=>{
-    if (/\b(no|not|never|without|unless|except|waived|if)\b/i.test(line)) return
+    if (conditional.test(line)) return
     for (const [pattern,title,action] of rules) {
       const match=line.match(pattern)
       if (!match || (match[1] && Number(match[1])<=60)) continue

@@ -1,6 +1,6 @@
 {
   "batch": "clean-batch",
-  "auditedAt": "2026-12-14T15:30:04.374Z",
+  "auditedAt": "2026-12-14T19:00:39.803Z",
   "documents": [
     {
       "type": "invoice",
@@ -15,12 +15,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 11,
         "taxTotal": 12,
         "total": 13
       },
       "warnings": [],
+      "reference": "DEMO-7001",
       "currency": "PKR",
       "subtotal": 140000,
       "taxTotal": 25200,
@@ -41,7 +43,10 @@
           }
         }
       ],
-      "number": "INV-7001"
+      "number": "INV-7001",
+      "coverage": [
+        "Line 9 · No matching price history for Archive box."
+      ]
     },
     {
       "type": "invoice",
@@ -56,12 +61,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 11,
         "taxTotal": 12,
         "total": 13
       },
       "warnings": [],
+      "reference": "DEMO-7002",
       "currency": "PKR",
       "subtotal": 300000,
       "taxTotal": 54000,
@@ -82,7 +89,10 @@
           }
         }
       ],
-      "number": "INV-7002"
+      "number": "INV-7002",
+      "coverage": [
+        "Line 9 · No matching price history for Local delivery."
+      ]
     },
     {
       "type": "invoice",
@@ -97,12 +107,14 @@
         "id": 1,
         "vendor": 2,
         "date": 3,
+        "reference": 4,
         "currency": 5,
         "subtotal": 11,
         "taxTotal": 12,
         "total": 13
       },
       "warnings": [],
+      "reference": "DEMO-7003",
       "currency": "PKR",
       "subtotal": 144000,
       "taxTotal": 25920,
@@ -123,7 +135,8 @@
           }
         }
       ],
-      "number": "INV-7003"
+      "number": "INV-7003",
+      "coverage": []
     }
   ],
   "findings": [],

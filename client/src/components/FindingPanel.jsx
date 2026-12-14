@@ -1,6 +1,6 @@
 import React from 'react'
 import {rupees} from '../../../server/engine/money.js'
-const names={arithmetic:'Arithmetic',duplicate:'Duplicate invoices',tax:'Tax rate',price:'Price history',vendor:'Approved vendors',clause:'Contract clauses'}
+const names={receiving:'Purchase order and receipt',payment:'Payment reconciliation',arithmetic:'Arithmetic',duplicate:'Duplicate invoices',tax:'Tax rate',price:'Price history',vendor:'Approved vendors',clause:'Contract clauses'}
 
 export function Severity({value,compact=false}){
   const label=value[0].toUpperCase()+value.slice(1)

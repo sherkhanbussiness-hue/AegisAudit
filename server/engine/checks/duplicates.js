@@ -6,12 +6,13 @@ export function run({invoices}) {
   const results=[]
   for (const [i,d] of sorted.entries()) {
     const days = a => (Date.parse(d.date)-Date.parse(a.date))/86400000
-    const earlier=sorted.slice(0,i).reverse()
+    const normal=s=>s.trim().toLowerCase().replace(/\s+/g,' ')
+    const earlier=sorted.slice(0,i).reverse().filter(a=>normal(a.vendor)===normal(d.vendor))
     const sameNumber=earlier.find(a=>(a.number??a.id)===(d.number??d.id))
     const match=sameNumber || earlier.find(a=>a.total===d.total && days(a)<=7 &&
-      a.vendor.trim().toLowerCase()===d.vendor.trim().toLowerCase())
+      !(a.period&&d.period&&a.period!==d.period))
     if (!match) continue
-    const fields=sameNumber ? ['id'] : ['total','vendor','date']
+    const fields=sameNumber ? ['id','vendor'] : ['total','vendor','date']
     results.push({rule:'duplicate',severity:'high',docId:d.id,title:'Possible duplicate',
       reason:sameNumber ? 'Both invoices use number '+(d.number??d.id)+'.' :
         d.vendor+' billed '+rupees(d.total)+' twice, '+days(match)+' days apart (within 7 days).',
