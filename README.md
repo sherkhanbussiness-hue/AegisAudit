@@ -80,9 +80,9 @@ Create one file in `server/engine/checks/` exporting `run(ctx)` and register it 
 
 | Member | Verified contribution |
 |---|---|
-| {{NAME_1}} | {{CONTRIBUTION_1}} |
-| {{NAME_2}} | {{CONTRIBUTION_2}} |
-| {{NAME_3}} | {{CONTRIBUTION_3}} |
+| {{Sher Khan} | {{Agentic AI,ML,Backend,Deployment}} |
+| {{Abdul Ahad}} | {{Frontend development}} |
+
 
 **AI-assisted development.** OpenAI Codex generated the implementation from the supplied project specifications, including extraction, checks, fixtures, review UI, tests, documentation and the automated demo walkthrough. The local commits are attributed to Codex. Human contributions remain for the participants to document accurately. Kiro and AWS were not used. The running app makes no AI calls.
 
